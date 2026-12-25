@@ -1,0 +1,13 @@
+---
+// Primary navigation. Section links are page-anchored so they work from inner pages too.
+const path = Astro.url.pathname;
+const onSystems = path.startsWith('/solar-systems');
+---
+<header><div class="w"><nav aria-label="Primary"><a class="logo" href="/" aria-label="3S Solutions home">3S<b>.</b> Solutions</a>
+<ul id="mn"><li><a href="/#products">Products</a></li><li><a href="/solar-installation/" class={path.startsWith('/solar-installation') ? 'on' : undefined}>Solar Installation</a></li><li><a href="/manufacturing/" class={path.startsWith('/manufacturing') ? 'on' : undefined}>Manufacturing</a></li>
+<li class="dd"><a href="/#solar-systems" class={onSystems ? 'on' : undefined} aria-haspopup="true">Solar Systems<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a><ul class="sub">
+<li style="--i:0"><a href="/solar-systems/on-grid/">On-Grid Solar Systems<small>Connected to the grid, with grid backup when panels are idle</small></a></li>
+<li style="--i:1"><a href="/solar-systems/off-grid/">Off-Grid Solar Systems<small>Stand-alone power, independent of the grid</small></a></li>
+<li style="--i:2"><a href="/solar-systems/hybrid/">Hybrid Solar Systems<small>Grid-tied with battery storage for nights and peaks</small></a></li></ul></li>
+<li><a href="/projects/" class={path.startsWith('/projects') ? 'on' : undefined}>Projects</a></li><li><a href="/blog/" class={path.startsWith('/blog') ? 'on' : undefined}>Blog</a></li><li><a href="/about/" class={path.startsWith('/about') ? 'on' : undefined}>About</a></li><li><a href="/#contact">Contact</a></li></ul>
+<a class="btn p" href="/#contact">Request a Quote</a><button id="mb" aria-expanded="false" aria-controls="mn">Menu</button></nav></div></header>

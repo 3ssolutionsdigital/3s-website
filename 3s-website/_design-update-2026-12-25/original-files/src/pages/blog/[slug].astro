@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Art from '../../components/Art.astro';
+import posts from '../../data/posts.json';
+
+export function getStaticPaths() {
+  return posts.map(p => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const related = posts.filter(p => p.slug !== post.slug).slice(0, 3);
+const shareUrl = new URL(`/blog/${post.slug}/`, Astro.site ?? new URL('https://3ssol.in')).href;
+const shareText = `${post.title} — 3S Solutions`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  url: new URL(`/blog/${post.slug}/`, Astro.site).href,
+  author: { '@type': 'Organization', name: '3S Solutions' },
+  publisher: { '@type': 'Organization', name: '3S Solutions', url: 'https://3ssol.in' },
+  about: 'Rooftop solar in India',
+  /* Add datePublished once real publish dates exist in posts.json. */
+};
+---
+
+<Layout title={`${post.title} | 3S Solutions`} description={post.excerpt} schema={[schema]}>
+
+  <section style="padding:150px 0 60px">
+    <div class="w">
+      <p class="k"><a href="/blog/" style="color:inherit">Blog</a> / Solar insights</p>
+      <h2 style="margin-top:20px;font-size:clamp(38px,5.2vw,72px);line-height:1;letter-spacing:-.03em;max-width:20ch">{post.title}</h2>
+      <div class="two" style="margin-top:30px;align-items:center;gap:48px">
+        <div>
+          <p style="font-size:19px;max-width:54ch">{post.excerpt}</p>
+          <p class="bmeta" style="margin-top:24px">{post.minutes} min read · 3S Solutions</p>
+        </div>
+        <div class="rv" style="max-width:360px;margin-left:auto;width:100%"><Art variant={post.art} label="" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="w">
+      <div class="prose" set:html={post.body} />
+
+      <div class="share">
+        <p class="k">Share this</p>
+        <a href={`https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`} target="_blank" rel="noopener" data-track="share_whatsapp">WhatsApp</a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" data-track="share_linkedin">LinkedIn</a>
+        <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" data-track="share_x">X</a>
+        <button type="button" id="copy-link" data-url={shareUrl}>Copy link</button>
+      </div>
+
+      <div class="bend">
+        <p class="k">Next step</p>
+        <h3 style="margin-top:14px">Want this sized for your roof?</h3>
+        <p style="margin-top:12px;max-width:52ch">Share your last bill and roof area. We will come back with generation, cost and what your DISCOM will need.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a class="btn p" href="/#contact">Request a quote</a>
+          <a class="btn" href="/solar-systems/on-grid/">Compare system types</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--sand);padding:90px 0">
+    <div class="w">
+      <p class="k">Keep reading</p>
+      <h2 style="margin-top:20px;max-width:18ch">More solar insights.</h2>
+      <div class="bgrid">
+        {related.map(p => (
+          <a class="bcard" href={`/blog/${p.slug}/`}>
+            <div class="bimg"><Art variant={p.art} label="" /></div>
+            <div class="bbody">
+              <p class="bmeta">{p.minutes} min read</p>
+              <h3>{p.title}</h3>
+              <span class="bmore">Read article →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const btn = document.getElementById('copy-link');
+  if (btn) {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.url;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const label = btn.textContent;
+      btn.textContent = 'Link copied';
+      if (typeof window.gtag == 'function') window.gtag('event', 'share_copy_link', { page: location.pathname });
+      setTimeout(() => { btn.textContent = label }, 1800);
+    });
+  }
+</script>

@@ -1,0 +1,15 @@
+---
+import Art from './Art.astro';
+const { post, class: c = '', heading: H = 'h2' } = Astro.props;
+---
+<a class:list={['bl-card', c]} href={`/blog/${post.slug}/`} data-topic={post.topic} data-find={`${post.title} ${post.excerpt} ${post.topicName}`.toLowerCase()}>
+  <span class="bl-pic">
+    {post.image ? <img data-in src={post.image} alt="" loading="lazy" width="800" height="520" /> : <Art variant={post.art} label="" />}
+  </span>
+  <span class="bl-txt">
+    <span class="bl-meta"><b>{post.topicName}</b><span>{post.minutes} min read</span></span>
+    <H>{post.title}</H>
+    <span class="bl-ex">{post.excerpt}</span>
+    <span class="bl-more">Read article <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+  </span>
+</a>

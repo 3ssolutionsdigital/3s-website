@@ -1,0 +1,145 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Art from '../../components/Art.astro';
+import { projects } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const origin = Astro.site ?? new URL('https://3ssol.in');
+const related = projects.filter((p) => p.slug !== project.slug).slice(0, 2);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: project.title,
+    description: project.summary,
+    about: `${project.kwp} kW ${project.type} solar installation in ${project.city}`,
+    url: new URL(`/projects/${project.slug}/`, origin).href,
+    author: { '@type': 'Organization', name: '3S Solutions' },
+    publisher: { '@type': 'Organization', name: '3S Solutions', url: new URL('/', origin).href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', origin).href },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: new URL('/projects/', origin).href },
+      { '@type': 'ListItem', position: 3, name: project.title, item: new URL(`/projects/${project.slug}/`, origin).href },
+    ],
+  },
+];
+---
+
+<Layout title={`${project.title} | Solar Case Study | 3S Solutions`} description={project.summary} schema={schema}>
+  <section class="pg-hero" style="padding:150px 0 70px">
+    <div class="w pgrid">
+      <div>
+        <p class="k"><a href="/" style="color:inherit">Home</a> / <a href="/projects/" style="color:inherit">Projects</a> / {project.city}</p>
+        <h1>{project.title}</h1>
+        <ul class="tags" style="margin-top:26px">
+          <li>{project.kwp} kWp</li>
+          <li>{project.type}</li>
+          <li>{project.segment}</li>
+          <li>{project.area}, {project.state}</li>
+          <li>{project.year}</li>
+        </ul>
+        <p style="margin-top:26px">{project.summary}</p>
+      </div>
+      <div class="par"><Art variant={project.art} label={`Illustration of the ${project.city} ${project.type} solar installation`} /></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w two">
+      <div>
+        <p class="k">The site</p>
+        <h2 style="margin-top:20px;font-size:clamp(30px,3.6vw,46px)">The problem on the roof.</h2>
+      </div>
+      <div>
+        <p class="prose" style="max-width:none">{project.problem}</p>
+        <p class="k" style="margin-top:36px">What we did</p>
+        <ol class="ms" style="margin-top:16px">
+          {project.approach.map((a, i) => (
+            <li style="grid-template-columns:60px 1fr"><b style="font-size:26px">{String(i + 1).padStart(2, '0')}</b><span>{a}</span></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w two">
+      <div>
+        <p class="k">System</p>
+        <h2 style="margin-top:20px;font-size:clamp(30px,3.6vw,46px)">What went in.</h2>
+        <div class="ph" style="min-height:260px;margin-top:28px">Placeholder: photograph of this installation</div>
+      </div>
+      <div>
+        <ul class="ms" style="margin-top:0">
+          {project.specs.map((s) => (
+            <li><b style="font-size:20px;line-height:1.3">{s.k}</b><span>{s.v}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w two">
+      <div>
+        <p class="k">After commissioning</p>
+        <h2 style="margin-top:20px;font-size:clamp(30px,3.6vw,46px)">What it produced.</h2>
+      </div>
+      <div>
+        <div class="fe" style="margin-top:0;grid-template-columns:1fr">
+          {project.result.map((r) => (
+            <div><b>{r.v}</b><p>{r.k}</p></div>
+          ))}
+        </div>
+        <blockquote style="margin:32px 0 0;padding-left:20px;border-left:3px solid var(--lime);font:400 24px/1.4 var(--d)">
+          “{project.quote.text}”
+          <footer style="font:400 14px var(--s);color:var(--mut);margin-top:14px">— {project.quote.who}</footer>
+        </blockquote>
+        <p class="note" style="margin-top:20px">
+          Generation and savings depend on weather, soiling, tariff and consumption pattern. Figures are specific to this site and are not a guarantee.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div><p class="k">Similar roof?</p><h2 style="margin-top:20px">Get yours sized.</h2></div>
+      <div>
+        <p>Tell us the roof type and your last bill. We will come back with a size, a structure approach and an indicative cost.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+          <a class="btn p" href="/#contact">Request a quote</a>
+          <a class="btn" style="color:#fff;border-color:#fff" href="/calculator/">Estimate savings</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w">
+      <p class="k">More projects</p>
+      <h2 style="margin-top:20px;max-width:18ch">Next on the list.</h2>
+      <div class="bgrid g2">
+        {related.map((p) => (
+          <a class="bcard" href={`/projects/${p.slug}/`}>
+            <div class="bimg"><Art variant={p.art} label="" /></div>
+            <div class="bbody">
+              <p class="bmeta">{p.segment} · {p.kwp} kW</p>
+              <h3>{p.title}</h3>
+              <span class="bmore">Read the case study →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

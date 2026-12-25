@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Art from '../../components/Art.astro';
+import posts from '../../data/posts.json';
+
+const [featured, ...rest] = posts;
+---
+
+<Layout
+  title="Solar Blog | Rooftop Solar Guides & Insights | 3S Solutions"
+  description="Practical guides to rooftop solar, on-grid, off-grid and hybrid systems, net metering, batteries, tax benefits and maintenance — from 3S Solutions in Hyderabad."
+>
+  <section style="padding:150px 0 70px">
+    <div class="w two" style="align-items:center;gap:48px">
+      <div>
+        <p class="k">Blog</p>
+        <h2 style="margin-top:20px;font-size:clamp(44px,6.5vw,92px);line-height:.95;letter-spacing:-.03em;max-width:14ch">Notes from the roof.</h2>
+        <p style="margin-top:26px;max-width:52ch">What we have learned installing solar across Telangana and Andhra Pradesh: how the systems work, what net metering really pays, and where the money actually goes.</p>
+      </div>
+      <div class="rv"><Art variant="roof" label="Illustration of a rooftop solar installation" /></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="w">
+      <a class="bfeature rv" href={`/blog/${featured.slug}/`}>
+        <div class="bimg" style="border-right:1px solid var(--line);padding:26px"><Art variant={featured.art} label="" /></div>
+        <div class="bbody" style="justify-content:center;padding:40px">
+          <p class="bmeta">Latest · {featured.minutes} min read</p>
+          <h3 style="font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em">{featured.title}</h3>
+          <p style="color:var(--mut)">{featured.excerpt}</p>
+          <span class="btn" style="align-self:start;margin-top:8px">Read article →</span>
+        </div>
+      </a>
+
+      <div class="bgrid">
+        {rest.map(p => (
+          <a class="bcard rv" href={`/blog/${p.slug}/`}>
+            <div class="bimg"><Art variant={p.art} label="" /></div>
+            <div class="bbody">
+              <p class="bmeta">{p.minutes} min read</p>
+              <h3>{p.title}</h3>
+              <p style="color:var(--mut);font-size:15px">{p.excerpt}</p>
+              <span class="bmore">Read article →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div class="rv"><p class="k">Put it to work</p><h2 style="margin-top:20px">Talk to us about your roof.</h2></div>
+      <div class="rv"><p>Send your last electricity bill and roof details, and we will tell you what a system would generate and what it would cost.</p><a class="btn p" href="/#contact" style="margin-top:28px">Request a quote</a></div>
+    </div>
+  </section>
+</Layout>

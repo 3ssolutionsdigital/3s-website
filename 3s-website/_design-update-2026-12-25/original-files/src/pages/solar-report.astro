@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import report from '../data/report.json';
+
+const title = `${report.title} ${report.edition} | 3S Solutions`;
+const description =
+  'Indicative rooftop solar cost per kW, generation per kW per day, PM Surya Ghar subsidy slabs and payback ranges for Telangana and Andhra Pradesh, with the assumptions stated.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Report',
+  name: `${report.title}, ${report.edition}`,
+  description,
+  url: new URL('/solar-report/', Astro.site).href,
+  publisher: { '@type': 'Organization', name: '3S Solutions', url: new URL('/', Astro.site).href },
+  dateModified: report.updated,
+};
+---
+
+<Layout title={title} description={description} schema={[schema]}>
+  <section class="pg-hero" style="padding:150px 0 70px">
+    <div class="w">
+      <p class="k"><a href="/" style="color:inherit">Home</a> / Solar report {report.edition}</p>
+      <h1>What solar<br>actually costs.</h1>
+      <p>{report.intro}</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+        <a class="btn p" href="/calculator/">Run your own numbers</a>
+        <a class="btn" href="/#contact">Get a written quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      {report.status === 'draft' && (
+        <div class="draft" style="max-width:none;margin:0 0 40px">
+          <b>Draft edition:</b> these bands are being checked against current quotations before publication. Treat them as indicative and confirm pricing in writing.
+          Figures are maintained in <code>src/data/report.json</code>.
+        </div>
+      )}
+
+      <p class="k">Headline bands</p>
+      <h2 style="margin-top:20px;max-width:20ch">Installed cost, per kW.</h2>
+      <table class="tbl">
+        <thead><tr><th>Category</th><th>Indicative installed cost</th></tr></thead>
+        <tbody>
+          {report.headline.map((r) => (
+            <tr><td>{r.k}</td><td><b>{r.v}</b></td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:16px">Installed cost includes modules, inverter, structure, cabling, protection and installation. It excludes DISCOM charges, net-metering fees and site-specific civil work.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w">
+      <p class="k">Generation</p>
+      <h2 style="margin-top:20px;max-width:18ch">What a kW produces.</h2>
+      <table class="tbl">
+        <thead><tr><th>Region</th><th>Daily yield</th><th>Basis</th></tr></thead>
+        <tbody>
+          {report.generation.map((r) => (
+            <tr><td><b>{r.region}</b></td><td>{r.yield}</td><td>{r.note}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="w two">
+      <div>
+        <p class="k">Subsidy</p>
+        <h2 style="margin-top:20px;max-width:16ch">PM Surya Ghar slabs.</h2>
+        <table class="tbl">
+          <thead><tr><th>System</th><th>Central subsidy</th></tr></thead>
+          <tbody>
+            {report.subsidy.map((r) => (
+              <tr><td>{r.system}</td><td><b>{r.amount}</b></td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:16px">Residential only. Amounts and eligibility are set by the Ministry of New and Renewable Energy; check the current scheme rules before applying.</p>
+      </div>
+      <div>
+        <p class="k">Payback</p>
+        <h2 style="margin-top:20px;max-width:16ch">Years to break even.</h2>
+        <table class="tbl">
+          <thead><tr><th>Segment</th><th>Range</th></tr></thead>
+          <tbody>
+            {report.payback.map((r) => (
+              <tr><td><b>{r.segment}</b><br><small style="color:var(--mut)">{r.basis}</small></td><td>{r.range}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div>
+        <p class="k">Method</p>
+        <h2 style="margin-top:20px">Where the numbers come from.</h2>
+        <ol class="ms" style="margin-top:28px">
+          {report.method.map((m, i) => (
+            <li style="grid-template-columns:50px 1fr"><b style="font-size:24px">{String(i + 1).padStart(2, '0')}</b><span>{m}</span></li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <p class="k">Caveats</p>
+        <ul class="tags" style="margin-top:24px;color:#ddf3e4">
+          {report.caveats.map((c) => <li style="border-color:rgba(255,255,255,.25)">{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w two">
+      <div><p class="k">Use it</p><h2 style="margin-top:20px">Check a quote against it.</h2></div>
+      <div>
+        <p>If a quotation is far outside the bands above, ask what is included: structure gauge, galvanizing, cable lengths, protection, DISCOM charges and monitoring. That is usually where the difference sits.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+          <a class="btn p" href="/#contact">Send us your quote</a>
+          <a class="btn" href="/calculator/">Estimate your own</a>
+        </div>
+        <p class="note" style="margin-top:20px">Last updated {report.updated}.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

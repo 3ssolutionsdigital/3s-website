@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Solar Mounting Structure Manufacturing in Hyderabad | 3S Solutions';
+const description =
+  '3S Solutions manufactures galvanized steel and aluminium solar mounting structures in Hyderabad: custom fabrication, rails, clamps and fasteners for rooftop projects across Telangana and Andhra Pradesh.';
+
+const origin = Astro.site ?? new URL('https://3ssol.in');
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Solar mounting structure manufacturing',
+    serviceType: 'Mounting structure fabrication and supply',
+    url: new URL('/manufacturing/', origin).href,
+    description,
+    provider: {
+      '@type': 'LocalBusiness',
+      name: '3S Solutions',
+      telephone: '+91 95811 77119',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '3rd Floor, Plot No. 196, Road No. 20, Vivekananda Nagar, Kukatpally',
+        addressLocality: 'Hyderabad',
+        addressRegion: 'Telangana',
+        postalCode: '500072',
+        addressCountry: 'IN',
+      },
+    },
+    areaServed: ['Hyderabad', 'Telangana', 'Andhra Pradesh', 'India'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', origin).href },
+      { '@type': 'ListItem', position: 2, name: 'Manufacturing', item: new URL('/manufacturing/', origin).href },
+    ],
+  },
+];
+
+const capabilities = [
+  { t: 'Custom steel structures', d: 'Fabricated to the roof, load and wind zone of each project, in JSW or Vizag steel.' },
+  { t: 'Aluminium rails', d: "Mini rails and full rails cut to length, with matching mid, end and L clamps." },
+  { t: 'Clamps & fasteners', d: 'Mid clamps, end clamps, L clamps, rail nuts and EPDM washers supplied with the structure.' },
+  { t: 'Galvanizing & finish', d: 'Hot-dip galvanized steel or mill-finish aluminium, with cut edges treated before dispatch.' },
+  { t: 'Roof-specific design', d: 'RCC, metal sheet, shed and ground-mount layouts, including elevated structures over walkways.' },
+  { t: 'Bulk supply', d: 'Repeatable structures for EPCs, dealers and installers, packed by project and dispatched PAN India.' },
+];
+
+const process = [
+  { t: 'Brief and measurements', d: 'Roof type, panel size, tilt and span, plus any load or access restrictions from the site.' },
+  { t: 'Design and drawing', d: 'Section sizes and layout drawn up, with the bill of materials you can price against.' },
+  { t: 'Fabrication', d: 'Cutting, drilling, welding and galvanizing, with the batch checked before it leaves the works.' },
+  { t: 'Dispatch and support', d: 'Packed by project with fasteners and clamps, delivered with installation guidance for your crew.' },
+];
+---
+<Layout title={title} description={description} schema={schema}>
+  <section class="pg-hero" style="padding:150px 0 80px">
+    <div class="w pgrid">
+      <div>
+        <p class="k"><a href="/" style="color:inherit">Home</a> / Manufacturing</p>
+        <h1>Structures we<br>build ourselves.</h1>
+        <p>Galvanized steel and aluminium mounting structures, fabricated in Hyderabad for rooftop and ground-mount projects across Telangana and Andhra Pradesh.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+          <a class="btn p" href="/#contact">Request a structure quote</a>
+          <a class="btn" href="tel:+919581177119">Call +91 95811 77119</a>
+        </div>
+      </div>
+      <div class="par"><div class="ph" style="min-height:360px">Placeholder: photo of fabricated structure / workshop</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="k">Capabilities</p>
+      <h2 style="margin-top:20px;max-width:18ch">From raw section to mounted array.</h2>
+      <div class="fe">
+        {capabilities.map(c => (
+          <div><b>{c.t}</b><p>{c.d}</p></div>
+        ))}
+      </div>
+      <p class="note" style="margin-top:20px">Section sizes, coating and load ratings are confirmed per project against the panel datasheet and site conditions.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w">
+      <p class="k">Structure types</p>
+      <h2 style="margin-top:20px;max-width:20ch">Built for the roof you have.</h2>
+      <div class="sol rv">
+        <div><h3>RCC roof</h3><p style="margin-top:12px">Elevated frames with a tilt set for your latitude, anchored to the slab with grouted or wedge anchors.</p></div>
+        <div><h3>Metal sheet</h3><p style="margin-top:12px">Rail-based mounting on standing seam or trapezoidal sheet, using clamps that do not pierce the profile.</p></div>
+        <div><h3>Ground mount</h3><p style="margin-top:12px">Framed structures on concrete or pile foundations for open plots and campus installations.</p></div>
+      </div>
+      <p class="note" style="margin-top:28px">Every structure is designed for the panel size you are installing and the wind zone of the site. Drawings are shared for approval before fabrication.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="k">How we work</p>
+      <h2 style="margin-top:20px;max-width:16ch">Brief to dispatch.</h2>
+      <ol class="ms">
+        {process.map((p, i) => (
+          <li>
+            <b>{String(i + 1).padStart(2, '0')}</b>
+            <div><h3 style="font-size:26px;letter-spacing:-.01em">{p.t}</h3><p style="margin-top:6px">{p.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="w">
+      <p class="k">Inside the works</p>
+      <h2 style="margin-top:20px;max-width:20ch">Fabrication, up close.</h2>
+      <div class="gal">
+        <div class="ph">Placeholder: workshop / fabrication photo</div>
+        <div class="ph">Placeholder: galvanized structure stacked for dispatch</div>
+        <div class="ph">Placeholder: rails, clamps and fasteners laid out</div>
+      </div>
+      <p class="note" style="margin-top:18px">Swap these for real workshop and dispatch photos — process pictures are what trade buyers look for.</p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two" style="align-items:center">
+      <div>
+        <p class="k">Watch</p>
+        <h2 style="margin-top:20px;max-width:16ch">How a structure gets made.</h2>
+        <p style="margin-top:22px;max-width:44ch">Cutting, welding, galvanizing and assembly, filmed at the works. Video placeholder — drop the real clip in when it is ready.</p>
+      </div>
+      <div class="vid"><span class="play" aria-hidden="true"></span><p>Video placeholder · 16:9 · fabrication walkthrough</p></div>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w two">
+      <div class="rv"><p class="k">For the trade</p><h2 style="margin-top:20px">EPCs, dealers and installers.</h2></div>
+      <div class="rv">
+        <p>Repeatable structures, rails and clamps supplied in bulk, packed by project and dispatched PAN India. Send your panel size, roof type and quantity for a quotation.</p>
+        <ul class="tags" style="margin-top:24px"><li>Project-wise packing</li><li>Fasteners and clamps included</li><li>Drawing approval before fabrication</li><li>Dispatch PAN India</li></ul>
+        <a class="btn" href="/#contact" style="margin-top:28px">Start a trade enquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div class="rv"><p class="k">Let's talk</p><h2 style="margin-top:20px">Plan your structure.</h2></div>
+      <div class="rv">
+        <p>Tell us the roof type, panel size and quantity. We will come back with a drawing, a bill of materials and a price.</p>
+        <a class="btn p" href="/#contact" style="margin-top:28px">Request a quote</a>
+      </div>
+    </div>
+  </section>
+</Layout>

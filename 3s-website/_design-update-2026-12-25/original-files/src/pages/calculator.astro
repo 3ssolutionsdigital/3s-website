@@ -1,0 +1,207 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Solar Savings & Subsidy Calculator | 3S Solutions';
+const description =
+  'Estimate the system size, cost, PM Surya Ghar subsidy, monthly savings and payback for a rooftop solar system in Telangana or Andhra Pradesh.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Rooftop solar savings and subsidy calculator',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web',
+  url: new URL('/calculator/', Astro.site).href,
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  provider: { '@type': 'Organization', name: '3S Solutions', url: new URL('/', Astro.site).href },
+};
+---
+
+<Layout title={title} description={description} schema={[schema]}>
+  <section class="pg-hero" style="padding:150px 0 70px">
+    <div class="w">
+      <p class="k"><a href="/" style="color:inherit">Home</a> / Calculator</p>
+      <h1>What would solar<br>save you?</h1>
+      <p>Enter your last bill and roof area. The calculator estimates system size, cost, the PM Surya Ghar subsidy and payback — using the same assumptions we quote against.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w calc">
+      <form id="calc" novalidate>
+        <label>Property type
+          <select id="segment" name="segment">
+            <option value="residential">Home / residential</option>
+            <option value="commercial">Commercial / institutional</option>
+            <option value="industrial">Industrial</option>
+          </select>
+        </label>
+        <label>Average monthly electricity bill (₹)
+          <input id="bill" name="bill" type="number" inputmode="numeric" min="500" step="100" value="4000" required>
+        </label>
+        <label>Average tariff (₹ per unit)
+          <select id="tariff" name="tariff">
+            <option value="7">About ₹7 per unit</option>
+            <option value="8" selected>About ₹8 per unit</option>
+            <option value="9">About ₹9 per unit</option>
+            <option value="10">₹10 or more per unit</option>
+          </select>
+        </label>
+        <label>Shadow-free roof area in sq ft (optional)
+          <input id="roof" name="roof" type="number" inputmode="numeric" min="0" step="50" placeholder="e.g. 600">
+        </label>
+        <label>System type
+          <select id="type" name="type">
+            <option value="ongrid">On-grid — lowest cost, no battery</option>
+            <option value="hybrid">Hybrid — with battery backup</option>
+            <option value="offgrid">Off-grid — fully independent</option>
+          </select>
+        </label>
+        <button class="btn p" type="submit">Calculate my estimate</button>
+        <p class="note" id="err" role="alert"></p>
+      </form>
+
+      <div>
+        <div class="cres" id="out" aria-live="polite">
+          <p class="k" style="color:#c6efd6">Indicative result</p>
+          <h3 style="margin-top:12px">Recommended system</h3>
+          <p class="cbig" id="r-kwp">— kW</p>
+          <div class="cgrid">
+            <div><small>Installed cost</small><b id="r-cost">—</b></div>
+            <div><small>Subsidy (residential)</small><b id="r-sub">—</b></div>
+            <div><small>Net cost</small><b id="r-net">—</b></div>
+            <div><small>Monthly saving</small><b id="r-save">—</b></div>
+            <div><small>Payback</small><b id="r-pay">—</b></div>
+            <div><small>CO₂ avoided</small><b id="r-co2">—</b></div>
+          </div>
+          <p style="margin-top:22px;font-size:14px;color:#d2f0de" id="r-note">Enter your details to see an estimate.</p>
+          <a class="btn p" href="/#contact" id="r-cta" style="margin-top:24px">Get this checked by our team</a>
+        </div>
+
+        <p class="note" style="margin-top:22px">
+          Estimates use ₹50,000 per kW installed for residential and ₹46,000 per kW for commercial and industrial systems, 4.4 kWh per kW per day,
+          and the PM Surya Ghar residential subsidy slabs. Battery storage adds ₹22,000 per kWh. Your quotation will differ with roof type,
+          structure, cable runs, DISCOM charges and equipment choice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w two">
+      <div><p class="k">How the estimate works</p><h2 style="margin-top:20px;max-width:16ch">Assumptions, in the open.</h2></div>
+      <div class="prose" style="max-width:none">
+        <p><strong>System size.</strong> Your monthly units are your bill divided by your tariff. We size the array so that a typical month of generation covers that consumption, using 4.4 kWh per kW per day. If you enter a roof area, the size is capped at roughly 100 sq ft per kW.</p>
+        <p><strong>Subsidy.</strong> For residential systems under PM Surya Ghar: Muft Bijli Yojana, the calculator applies ₹30,000 for the first kW, ₹60,000 up to 2 kW and ₹78,000 for 3 kW and above. Commercial and industrial systems are not eligible for this subsidy.</p>
+        <p><strong>Payback.</strong> Net cost after subsidy, divided by annual savings. Savings assume the generation is consumed on site at your tariff rather than exported for a lower credit.</p>
+        <p><strong>What it does not include.</strong> DISCOM charges, net-metering fees, civil work, structure upgrades for weak roofs, and battery replacement after the warranty period.</p>
+        <p><a href="/solar-report/">See the full price and payback index →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div><p class="k">Next step</p><h2 style="margin-top:20px">Turn the estimate into a quote.</h2></div>
+      <div>
+        <p>Send the estimate along with a photograph of your roof and last bill. We will confirm the size, the structure and the exact subsidy you qualify for.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+          <a class="btn p" href="/#contact">Request a quote</a>
+          <a class="btn" style="color:#fff;border-color:#fff" href="/guides/pm-surya-ghar-checklist/">Subsidy checklist</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const fmt = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+  const rupees = (n) => '₹' + fmt.format(Math.round(n));
+  const form = document.getElementById('calc');
+  const out = {
+    kwp: document.getElementById('r-kwp'),
+    cost: document.getElementById('r-cost'),
+    sub: document.getElementById('r-sub'),
+    net: document.getElementById('r-net'),
+    save: document.getElementById('r-save'),
+    pay: document.getElementById('r-pay'),
+    co2: document.getElementById('r-co2'),
+    note: document.getElementById('r-note'),
+    cta: document.getElementById('r-cta'),
+  };
+
+  const SUBSIDY = (kw) => {
+    if (kw <= 1) return 30000 * kw;
+    if (kw <= 2) return 30000 + 30000 * (kw - 1);
+    return 78000;
+  };
+
+  function calculate() {
+    const segment = document.getElementById('segment').value;
+    const bill = Number(document.getElementById('bill').value);
+    const tariff = Number(document.getElementById('tariff').value);
+    const roof = Number(document.getElementById('roof').value) || 0;
+    const type = document.getElementById('type').value;
+    const err = document.getElementById('err');
+
+    if (!bill || bill < 500) {
+      err.textContent = 'Enter a monthly bill of at least ₹500.';
+      return;
+    }
+    err.textContent = '';
+
+    const units = bill / tariff;
+    let kw = units / (30 * 4.4);
+    if (roof > 0) kw = Math.min(kw, roof / 100);
+    kw = Math.max(1, Math.round(kw * 2) / 2);
+    kw = Math.min(kw, 500);
+
+    const rate = segment === 'residential' ? 50000 : 46000;
+    const batteryKwh = type === 'ongrid' ? 0 : Math.max(3, kw * 1.6);
+    const battery = type === 'ongrid' ? 0 : batteryKwh * 22000;
+    const cost = kw * rate + battery * (type === 'offgrid' ? 1.15 : 1);
+
+    const subsidy = segment === 'residential' && type !== 'offgrid' ? SUBSIDY(kw) : 0;
+    const net = Math.max(0, cost - subsidy);
+
+    const monthlyGen = kw * 30 * 4.4;
+    const offsetUnits = Math.min(monthlyGen, units);
+    const saving = offsetUnits * tariff;
+    const payback = saving > 0 ? net / (saving * 12) : 0;
+    const co2 = (monthlyGen * 12 * 0.71) / 1000;
+
+    out.kwp.textContent = `${kw} kW`;
+    out.cost.textContent = rupees(cost);
+    out.sub.textContent = subsidy ? rupees(subsidy) : 'Not applicable';
+    out.net.textContent = rupees(net);
+    out.save.textContent = rupees(saving);
+    out.pay.textContent = payback ? `${payback.toFixed(1)} years` : '—';
+    out.co2.textContent = `${co2.toFixed(1)} t / year`;
+    out.note.textContent = roof > 0 && units / (30 * 4.4) > roof / 100
+      ? 'Roof area limits the array here, so the system will offset part of the bill rather than all of it.'
+      : 'Estimate only — site survey, structure and DISCOM charges can change the final figure.';
+
+    const msg = `Solar estimate from the website calculator:%0A` +
+      `Property: ${segment}%0A` +
+      `Bill: ${rupees(bill)} per month at ${tariff}/unit%0A` +
+      `Recommended: ${kw} kW ${type}%0A` +
+      `Estimated cost: ${rupees(cost)}, net after subsidy: ${rupees(net)}`;
+    out.cta.href = `https://wa.me/919581177119?text=${msg}`;
+
+    if (typeof window.gtag == 'function') {
+      window.gtag('event', 'calculator_result', {
+        segment, system_type: type, kwp: kw, estimated_net_cost: Math.round(net),
+      });
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    calculate();
+  });
+  document.getElementById('r-cta').addEventListener('click', () => {
+    if (typeof window.gtag == 'function') window.gtag('event', 'calculator_to_enquiry');
+  });
+  calculate();
+</script>

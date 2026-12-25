@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'For the Trade: Authorisations, Credentials & Wholesale Supply | 3S Solutions';
+const description =
+  'Authorisations, registrations, warranty documents and wholesale terms for EPCs, dealers and installers buying solar modules, inverters, cables and mounting structures from 3S Solutions.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Solar product distribution and wholesale supply',
+  serviceType: 'Wholesale distribution of solar products and mounting structures',
+  url: new URL('/trade/', Astro.site).href,
+  description,
+  provider: { '@type': 'Organization', name: '3S Solutions', url: new URL('/', Astro.site).href },
+  areaServed: ['Telangana', 'Andhra Pradesh', 'India'],
+};
+
+const credentials = [
+  { t: 'Telangana empanelled supplier', d: 'TSRE240328', note: 'Registration number as published on our about page.' },
+  { t: 'Growatt inverter distribution', d: 'PAN India', note: 'Authorisation wording to be confirmed against the current distribution letter.' },
+  { t: 'Vikram Solar modules', d: 'Telangana & Andhra Pradesh', note: 'Territory to be confirmed from the current agreement.' },
+  { t: 'Havells solar cables', d: 'Telangana & Andhra Pradesh', note: 'Confirm the current authorisation letter before quoting.' },
+  { t: 'In-house fabrication', d: 'Steel & aluminium structures', note: 'Cut, drilled, welded and galvanized to project drawings.' },
+  { t: 'Warranty support', d: 'Up to 27–30 years on installed systems', note: 'Product and workmanship terms follow the manufacturer datasheets and our scope.' },
+];
+
+const documents = [
+  'GST registration certificate',
+  'Company registration / incorporation documents',
+  'Telangana supplier empanelment certificate',
+  'Manufacturer authorisation letters for the brands we distribute',
+  'Module and inverter datasheets with warranty terms',
+  'Structure drawings and material test certificates for a live order',
+  'Previous project references and completion certificates on request',
+];
+
+const terms = [
+  { t: 'Minimum order', d: 'No fixed minimum for structures; module and inverter pricing is slab-based on quantity.' },
+  { t: 'Packing', d: 'Project-wise packing with clamps, fasteners and rail nuts counted per string where required.' },
+  { t: 'Dispatch', d: 'Ex-works Hyderabad, or delivered PAN India through our transporters at actuals.' },
+  { t: 'Payment', d: 'Advance against order for new accounts; credit terms after a documented order history.' },
+  { t: 'Drawings', d: 'Structure drawings shared for approval before fabrication. Revisions quoted separately.' },
+  { t: 'Documents', d: 'Invoice, e-way bill, test certificates and warranty cards issued with every dispatch.' },
+];
+
+const formId = 'tf';
+---
+
+<Layout title={title} description={description} schema={[schema]}>
+  <section class="pg-hero" style="padding:150px 0 80px">
+    <div class="w">
+      <p class="k"><a href="/" style="color:inherit">Home</a> / Trade</p>
+      <h1>Paperwork,<br>before promises.</h1>
+      <p>Authorisations, registrations, warranty documents and wholesale terms for EPCs, dealers and installers — available for verification before you place an order.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+        <a class="btn p" href="#documents">Request documents</a>
+        <a class="btn" href="/dealers/">Find a dealer →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="k">Credentials</p>
+      <h2 style="margin-top:20px;max-width:20ch">What you can check.</h2>
+      <div class="fe">
+        {credentials.map((c) => (
+          <div>
+            <b>{c.t}</b>
+            <p>{c.d}</p>
+            <p class="note" style="margin-top:8px">{c.note}</p>
+          </div>
+        ))}
+      </div>
+      <p class="draft" style="max-width:none">
+        <b>Before publishing:</b> replace the bracketed confirmations above with the actual authorisation wording and holding period
+        from each manufacturer letter, and add scanned copies as downloadable PDFs.
+      </p>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w">
+      <p class="k">Wholesale</p>
+      <h2 style="margin-top:20px;max-width:18ch">What we supply to the trade.</h2>
+      <div class="sol">
+        <div><h3>Modules &amp; inverters</h3><p style="margin-top:12px">Vikram Solar, ReNew and Growatt, quoted on quantity with datasheets attached.</p></div>
+        <div><h3>Mounting structures</h3><p style="margin-top:12px">Galvanized steel frames and aluminium rails, fabricated to your panel size and roof drawing.</p></div>
+        <div><h3>Cables &amp; accessories</h3><p style="margin-top:12px">Havells and Polycab cables, MC4 connectors, protection and fasteners, supplied with the order.</p></div>
+      </div>
+      <div class="ms" style="margin-top:44px">
+        {terms.map((t) => (
+          <li><b style="font-size:20px;line-height:1.3">{t.t}</b><span>{t.d}</span></li>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="documents">
+    <div class="w two">
+      <div>
+        <p class="k">Verification</p>
+        <h2 style="margin-top:20px">Request the documents.</h2>
+        <p style="margin-top:22px;max-width:46ch">Tell us your firm and what you need to verify. We send the certificates and authorisation letters directly, along with a current price list for the categories you buy.</p>
+        <ul class="tags" style="margin-top:24px">
+          {documents.map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="note" style="margin-top:20px">Documents are shared for procurement verification. Manufacturer commercial terms are not published.</p>
+      </div>
+      <form id={formId} novalidate>
+        <label>Firm name<input name="firm" required autocomplete="organization"></label>
+        <label>Contact person<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}"></label>
+        <label>I am a
+          <select name="role" required>
+            <option value="">Select</option>
+            <option>EPC company</option>
+            <option>Dealer / distributor</option>
+            <option>Installer</option>
+            <option>Project developer</option>
+            <option>Other trade buyer</option>
+          </select>
+        </label>
+        <label>What do you need?<textarea name="message" rows="3" required placeholder="e.g. Growatt authorisation letter and 50 kW module pricing"></textarea></label>
+        <button class="btn p" type="submit">Send via WhatsApp</button>
+        <p class="note" id="tf-e" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div><p class="k">Volume</p><h2 style="margin-top:20px">Pricing that respects the project.</h2></div>
+      <div>
+        <p>Send your bill of materials and programme. We quote per category, confirm dispatch dates and pack by project so your crew is not sorting loose parts on the roof.</p>
+        <a class="btn p" href="#documents" style="margin-top:28px">Start a trade enquiry</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const tf = document.getElementById('tf');
+  if (tf) {
+    tf.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (n) => tf.elements[n].value.trim();
+      const err = document.getElementById('tf-e');
+      if (!v('firm') || !v('name') || !v('role') || !v('message') || !/^[0-9+ ]{10,15}$/.test(v('phone'))) {
+        err.textContent = 'Please complete every field with a valid phone number.';
+        return;
+      }
+      err.textContent = '';
+      if (typeof window.gtag == 'function') window.gtag('event', 'trade_document_request', { role: v('role') });
+      const text = `Trade document request\nFirm: ${v('firm')}\nContact: ${v('name')}\nRole: ${v('role')}\nPhone: ${v('phone')}\n${v('message')}`;
+      window.open('https://wa.me/919581177119?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  }
+</script>

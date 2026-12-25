@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Art from '../../components/Art.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import BlogSky from '../../components/BlogSky.astro';
+import { articles, layoutArticle } from '../../data/blog.js';
+import '../../styles/blog.css';
+
+export function getStaticPaths() {
+  return articles.map(p => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const { html, toc, tags } = layoutArticle(post);
+const others = articles.filter(p => p.slug !== post.slug);
+const related = [...others.filter(p => p.topic === post.topic), ...others.filter(p => p.topic !== post.topic)].slice(0, 3);
+const shareUrl = new URL(`/blog/${post.slug}/`, Astro.site ?? new URL('https://3ssol.in')).href;
+const shareText = `${post.title} — 3S Solutions`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  url: new URL(`/blog/${post.slug}/`, Astro.site).href,
+  author: { '@type': 'Organization', name: '3S Solutions' },
+  publisher: { '@type': 'Organization', name: '3S Solutions', url: 'https://3ssol.in' },
+  about: 'Rooftop solar in India',
+  /* Add datePublished once real publish dates exist in posts.json. */
+};
+---
+
+<Layout title={`${post.title} | 3S Solutions`} description={post.excerpt} schema={[schema]}>
+  <div class="bl-bar" id="bar" aria-hidden="true"></div>
+
+  <section class="bl-sky art-top">
+    <BlogSky />
+    <div class="w">
+      <p class="bl-crumb"><a href="/blog/">Blog</a><span aria-hidden="true">/</span><a href={post.topic ? `/blog/#${post.topic}` : '/blog/'}>{post.topicName}</a></p>
+      <h1>{post.title}</h1>
+      <p class="bl-by">{post.minutes} min read · 3S Solutions</p>
+    </div>
+  </section>
+
+  <div class="bl-cover w"><div>{post.image ? <img data-in src={post.image} alt="" width="1600" height="800" /> : <Art variant={post.art} label="" />}</div></div>
+
+  <section class="bl-body">
+    <div class="w">
+      <aside class="bl-side">
+        {toc.length > 0 && (
+          <details class="bl-toc" open>
+            <summary>In this article</summary>
+            <ol>{toc.map(h => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+        <div class="bl-calc">
+          <h2>What would solar save you?</h2>
+          <p>Enter your last bill to see a system size, cost and payback.</p>
+          <a class="btn" href="/calculator/">Open the calculator</a>
+        </div>
+      </aside>
+
+      <article class="bl-prose" id="article">
+        <Fragment set:html={html} />
+
+        {tags.length > 0 && (
+          <div class="bl-tags"><p>Related searches</p><ul>{tags.map(t => <li>{t}</li>)}</ul></div>
+        )}
+
+        <div class="share">
+          <p class="k">Share this</p>
+          <a href={`https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`} target="_blank" rel="noopener" data-track="share_whatsapp">WhatsApp</a>
+          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" data-track="share_linkedin">LinkedIn</a>
+          <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener" data-track="share_x">X</a>
+          <button type="button" id="copy-link" data-url={shareUrl}>Copy link</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bl-duo one" aria-label="Next step">
+    <div class="w">
+      <div class="deep"><h2>Want this sized for your roof?</h2><p>Share your last bill and roof area. We will come back with generation, cost and what your DISCOM will need.</p><a class="btn" href="/#contact">Request a quote</a><a class="btn ghost" href="/solar-systems/on-grid/">Compare system types</a></div>
+    </div>
+  </section>
+
+  <section class="bl-next">
+    <div class="w">
+      <h2>Keep reading.</h2>
+      <div class="bl-grid">{related.map(p => <BlogCard post={p} heading="h3" />)}</div>
+      <p class="bl-all"><a class="btn" href="/blog/">All articles</a></p>
+    </div>
+  </section>
+</Layout>
+
+<script>import '../../scripts/blog.js';</script>

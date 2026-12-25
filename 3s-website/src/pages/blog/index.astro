@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import BlogSky from '../../components/BlogSky.astro';
+import { articles, topics } from '../../data/blog.js';
+import '../../styles/blog.css';
+
+const [featured, ...rest] = articles;
+const used = topics.map((t) => ({ ...t, n: articles.filter((a) => a.topic === t.id).length })).filter((t) => t.n);
+---
+
+<Layout
+  title="Solar Blog | Rooftop Solar Guides & Insights | 3S Solutions"
+  description="Practical guides to rooftop solar, on-grid, off-grid and hybrid systems, net metering, batteries, tax benefits and maintenance — from 3S Solutions in Hyderabad."
+>
+  <!-- Pictures in /images are computer-generated. Replace with genuine 3S photographs using the same file names. -->
+  <section class="bl-sky">
+    <BlogSky />
+    <div class="w">
+      <h1>Notes from the roof.</h1>
+      <p>What we have learned installing solar across Telangana and Andhra Pradesh: how the systems work, what net metering really pays, and where the money actually goes.</p>
+      <div class="bl-tools" id="tools" hidden>
+        <label class="bl-find"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="M13.5 13.5L18 18"></path></svg><span class="sr">Search the articles</span><input type="search" id="find" placeholder="Search the articles" autocomplete="off" /></label>
+        <div class="bl-topics" role="group" aria-label="Show articles about">
+          <button type="button" data-t="" aria-pressed="true">All <small>{articles.length}</small></button>
+          {used.map((t) => <button type="button" data-t={t.id} aria-pressed="false">{t.name} <small>{t.n}</small></button>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bl-list" id="articles" aria-label="Articles">
+    <div class="w">
+      <div class="bl-top"><BlogCard post={featured} class="big" /></div>
+      <p class="bl-count" id="count" role="status"></p>
+      <div class="bl-grid" id="grid">
+        <BlogCard post={featured} class="twin no" />
+        {rest.map((p) => <BlogCard post={p} />)}
+      </div>
+      <div class="bl-none" id="none" hidden><h2>Nothing matches that yet.</h2><p>Try another word, or ask us directly.</p><button class="btn" type="button" id="clear">Show all articles</button></div>
+    </div>
+  </section>
+
+  <section class="bl-duo" aria-label="Next steps">
+    <div class="w">
+      <div class="lime"><h2>See the numbers before the sales call.</h2><p>Our calculator turns your last electricity bill into a system size, an installed cost, the PM Surya Ghar subsidy and a payback figure.</p><a class="btn" href="/calculator/">Open the calculator</a></div>
+      <div class="deep"><h2>Talk to us about your roof.</h2><p>Send your last electricity bill and roof details, and we will tell you what a system would generate and what it would cost.</p><a class="btn" href="/#contact">Request a quote</a></div>
+    </div>
+  </section>
+</Layout>
+
+<script>import '../../scripts/blog.js';</script>

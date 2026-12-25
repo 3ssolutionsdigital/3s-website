@@ -1,0 +1,115 @@
+// Content for the three solar system pages. Edit here to update both the pages and their cards.
+
+export const systems = [
+  {
+    slug: 'on-grid',
+    art: 'grid',
+    name: 'On-Grid Solar Systems',
+    crumb: 'On-grid',
+    menu: 'On-Grid Solar Systems',
+    short: 'Connected to the grid, with grid backup when panels are idle',
+    lead: 'A grid-tied system turns your roof into a power plant that offsets your bill, then sends whatever you do not use back to the grid.',
+    title: 'On-Grid Solar Systems in Hyderabad | 3S Solutions',
+    description:
+      'How on-grid solar works: net metering, no batteries and payback in about three to five years. 3S Solutions designs, supplies and installs grid-tied solar systems across Telangana and Andhra Pradesh.',
+    what: [
+      'An on-grid system connects your solar panels to the local distribution grid through a grid-tied inverter. The inverter converts DC from the modules into AC that matches the grid, and a bi-directional net meter records both what you import and what you export.',
+      'Through the day your home or facility runs on solar first. Any surplus flows to the grid, and at night or under heavy cloud you draw from the grid as usual, so you never run short. The one trade-off: because the inverter must not energise a dead line, an on-grid system shuts down during a grid outage.',
+    ],
+    facts: [
+      { k: 'Typical components', v: 'Solar modules, grid-tied inverter, mounting structure, DC and AC protection, bi-directional net meter' },
+      { k: 'Battery', v: 'None. Lowest upfront cost, and nothing to replace later' },
+      { k: 'Export', v: 'Surplus exported and credited under net metering where your DISCOM allows it' },
+      { k: 'During an outage', v: 'Shuts down automatically, as anti-islanding safety rules require' },
+      { k: 'Payback', v: 'Commonly three to five years, depending on tariff, subsidy and generation' },
+    ],
+    benefits: [
+      { t: 'Net metering', d: 'Export what you do not use and draw credit against your bill, so every unit generated counts.' },
+      { t: 'Lowest cost to start', d: 'No battery bank means the cheapest of the three systems to buy and the simplest to install.' },
+      { t: 'Quick payback', d: 'With daytime consumption, a normal tariff and the residential subsidy applied, the system can pay for itself in about three to five years.' },
+      { t: 'Low maintenance', d: 'No battery to replace. Module cleaning and an annual inspection are the main tasks.' },
+    ],
+    steps: [
+      { t: 'Load study', d: 'We review your consumption pattern and available roof or ground area, then size the array to your daytime load.' },
+      { t: 'Approvals and net metering', d: 'We prepare the DISCOM feasibility and net-metering application and coordinate the inspection.' },
+      { t: 'Supply and install', d: 'Modules, inverter, structure, cabling and protection installed and tested to standard.' },
+      { t: 'Commission and hand over', d: 'Net meter fitted, generation verified, monitoring set up and documents handed over.' },
+    ],
+    suited: ['Homes and apartments on a reliable grid', 'Offices and schools that run mainly in the day', 'Factories with daytime load', 'Owners who want the fastest payback'],
+    note: 'Net metering rules, sanctioned load limits and subsidy eligibility vary by state and DISCOM. We confirm what applies to your connection before quoting.',
+  },
+  {
+    slug: 'off-grid',
+    art: 'battery',
+    name: 'Off-Grid Solar Systems',
+    crumb: 'Off-grid',
+    menu: 'Off-Grid Solar Systems',
+    short: 'Stand-alone power, independent of the grid',
+    lead: 'A stand-alone solar system with its own battery bank: no grid connection, no monthly bill and no dependence on anyone else\u2019s supply.',
+    title: 'Off-Grid Solar Systems | Stand-Alone Solar Power | 3S Solutions',
+    description:
+      'Off-grid solar systems explained: battery banks, sizing for low-sun months and true energy independence. 3S Solutions supplies and installs stand-alone solar across Telangana and Andhra Pradesh.',
+    what: [
+      'An off-grid system generates, stores and delivers all of its own power. The array charges a battery bank through a charge controller, and an off-grid inverter turns that stored DC into AC for your loads, day or night.',
+      'Because there is no grid to fall back on, the system is sized for the worst case rather than the best: the lowest-sun weeks of the monsoon, plus a margin of battery autonomy for cloudy stretches. That makes it the most independent option and, per unit of energy delivered, usually the most expensive to set up.',
+    ],
+    facts: [
+      { k: 'Typical components', v: 'Solar modules, MPPT charge controller, battery bank, off-grid inverter, structure and protection' },
+      { k: 'Battery', v: 'Central to the design. Capacity sets how long you can run without sun' },
+      { k: 'Grid', v: 'None. No connection, no meter, no monthly bill' },
+      { k: 'Sizing basis', v: 'Daily kWh consumption plus autonomy days, not roof area alone' },
+      { k: 'Maintenance', v: 'Battery health checks and regular module cleaning matter more than with grid-tied' },
+    ],
+    benefits: [
+      { t: 'Cheaper than reaching the grid', d: 'Where a connection means kilometres of new line, off-grid usually costs far less than grid extension.' },
+      { t: 'Energy independence', d: 'No tariff revisions, no outage schedule, no reliance on someone else\u2019s supply.' },
+      { t: 'Choose your source', d: 'You decide what generates your electricity, and you can see exactly what it costs you.' },
+      { t: 'Works where the grid will not', d: 'Farmhouses, pump sets, telecom sites and remote facilities with no practical connection.' },
+    ],
+    steps: [
+      { t: 'Energy audit', d: 'We list every appliance with its wattage and hours of use to get a realistic daily consumption figure.' },
+      { t: 'Array and battery sizing', d: 'Generation is sized for your location\u2019s lowest-sun month; battery capacity for the autonomy you need.' },
+      { t: 'Install and commission', d: 'Structure, array, controller, battery bank, inverter and protection installed and tested.' },
+      { t: 'Monitor and service', d: 'Generation and battery checks through the year, so capacity does not quietly fade.' },
+    ],
+    suited: ['Farmhouses and remote homes', 'Sites with no practical grid connection', 'Telecom, lighting and pumping loads', 'Owners who want to be fully independent'],
+    note: 'Battery banks are consumable: plan for replacement every several years. We design with that cost visible rather than hidden.',
+  },
+  {
+    slug: 'hybrid',
+    art: 'hybrid',
+    name: 'Hybrid Solar Systems',
+    crumb: 'Hybrid',
+    menu: 'Hybrid Solar Systems',
+    short: 'Grid-tied with battery storage for nights and peaks',
+    lead: 'Grid-tied economics with a battery behind it: solar first, stored surplus next, and the grid only when you actually need it.',
+    title: 'Hybrid Solar Systems with Battery Backup | 3S Solutions',
+    description:
+      'Hybrid solar systems explained: battery backup, storing surplus for night and peak hours, and staying live through outages. Designed and installed by 3S Solutions in Hyderabad.',
+    what: [
+      'A hybrid system pairs a grid-tied array with a battery bank and a hybrid inverter that can do both jobs: push surplus to the grid and hold some back for later. The inverter decides, moment to moment, whether power should come from the panels, the battery or the grid.',
+      'In practice, your essential circuits stay live through an outage, the evening load runs on stored solar instead of peak-rate grid power, and any genuine surplus is still exported. You keep the grid as a backup rather than as your supplier.',
+    ],
+    facts: [
+      { k: 'Typical components', v: 'Solar modules, hybrid inverter, battery bank, structure, protection and a changeover for selected backup circuits' },
+      { k: 'Battery', v: 'Yes. Capacity sets the backup duration and how much evening load you can shift' },
+      { k: 'Export', v: 'Surplus can still be exported and credited where net metering is allowed' },
+      { k: 'During an outage', v: 'Selected backup circuits keep running, unlike a purely grid-tied system' },
+      { k: 'Best value', v: 'Where outages are frequent or peak tariffs make shifting load worthwhile' },
+    ],
+    benefits: [
+      { t: 'Backup without a generator', d: 'Essential loads keep running through outages, silently and without fuel.' },
+      { t: 'Use nearly all you generate', d: 'Storing surplus instead of exporting it for minimal credit puts more of your own energy to work.' },
+      { t: 'Smart inverter control', d: 'Time-of-use logic can charge from solar, discharge at peak rates and keep the grid for the gaps.' },
+      { t: 'Keeps your options open', d: 'Grid, solar and battery together: the system degrades gracefully instead of shutting down.' },
+    ],
+    steps: [
+      { t: 'Load segmentation', d: 'We separate essential circuits from the rest, so backup capacity goes where it matters.' },
+      { t: 'PV and battery sizing', d: 'The array is sized to your daytime load, the battery to the backup hours you want.' },
+      { t: 'Install and configure', d: 'Hybrid inverter, battery, changeover and protection installed, then configured around your tariff.' },
+      { t: 'Commission and monitor', d: 'Backup tested under load, with generation and battery behaviour tracked after handover.' },
+    ],
+    suited: ['Homes in areas with frequent outages', 'Offices that cannot stop working', 'Connections on peak and off-peak tariffs', 'Owners who want storage headroom later'],
+    note: 'Backup duration is a design decision, not a promise: it depends on battery capacity and which circuits you place on backup.',
+  },
+];

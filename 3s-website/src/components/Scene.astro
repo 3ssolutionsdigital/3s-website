@@ -1,0 +1,44 @@
+---
+// Homepage hero illustration: a solar array on green hills, in the logo's blue and lime.
+const table = (x, y, s, cols = 7) => {
+  const w = cols * 46 * s, dx = 70 * s, dy = 128 * s;
+  const rows = 3;
+  const lines = [];
+  for (let c = 1; c < cols; c++) lines.push(`M${x + (w * c) / cols} ${y}l${dx} ${-dy}`);
+  for (let r = 1; r < rows; r++) lines.push(`M${x + (dx * r) / rows} ${y - (dy * r) / rows}h${w}`);
+  return {
+    face: `M${x} ${y}h${w}l${dx} ${-dy}h${-w}z`,
+    glint: `M${x + w * 0.5} ${y}h${w * 0.2}l${dx} ${-dy}h${-w * 0.2}z`,
+    edge: `M${x} ${y}h${w}v${7 * s}h${-w}z`,
+    legs: [0.12, 0.5, 0.88].map((k) => `M${x + w * k} ${y + 4 * s}v${40 * s}M${x + w * k + dx * 0.75} ${y - dy * 0.2}v${64 * s}`).join(''),
+    shadow: `M${x + 6 * s} ${y + 46 * s}h${w}l${dx} ${-34 * s}h${-w}z`,
+    lines: lines.join(''),
+    sw: Math.max(1, 2.2 * s),
+  };
+};
+const tables = [table(1010, 300, 0.42), table(1250, 292, 0.42), table(930, 408, 0.68), table(1240, 396, 0.68), table(860, 566, 1.12, 5), table(1200, 552, 1.12, 9)];
+---
+<svg class="scene" viewBox="0 0 1600 640" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sc-cell" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#04323f" /><stop offset="1" stop-color="#0a7391" /></linearGradient>
+    <linearGradient id="sc-h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcbd0" /><stop offset="1" stop-color="#9cc86a" /></linearGradient>
+    <linearGradient id="sc-h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7cf3c" /><stop offset="1" stop-color="#a3be21" /></linearGradient>
+    <linearGradient id="sc-h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3be21" /><stop offset="1" stop-color="#7d9413" /></linearGradient>
+  </defs>
+  <circle cx="1330" cy="92" r="120" fill="#fff" opacity=".14" />
+  <circle cx="1330" cy="92" r="66" fill="#fff" opacity=".92" />
+  <path d="M0 520C300 500 560 440 820 300S1290 130 1600 210V640H0z" fill="url(#sc-h1)" />
+  <path d="M0 570C340 560 600 480 880 335S1370 190 1600 250V640H0z" fill="url(#sc-h2)" />
+  <path d="M0 600C360 600 620 540 900 450S1420 330 1600 350V640H0z" fill="url(#sc-h3)" />
+  {tables.map((t) => (
+    <g>
+      <path d={t.shadow} fill="#4f6209" opacity=".4" />
+      <path d={t.legs} stroke="#d6edf4" stroke-width={t.sw * 2} />
+      <path d={t.face} fill="url(#sc-cell)" />
+      <path d={t.glint} fill="#fff" opacity=".12" />
+      <path d={t.lines} stroke="#7fd3e6" stroke-width={t.sw * 0.7} opacity=".7" />
+      <path d={t.face} fill="none" stroke="#fff" stroke-width={t.sw * 1.5} stroke-linejoin="round" />
+      <path d={t.edge} fill="#fff" />
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,11 @@
+---
+// Shared footer and floating WhatsApp link.
+import { locations } from '../data/locations.js';
+---
+<footer><div class="w f"><div><a class="logo" href="/">3S<b>.</b> Solutions</a><p style="margin-top:14px">Solar solutions, mounting structures and distribution.</p>
+<ul style="margin-top:18px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px"><li style="margin:0">Instagram <small>[link to confirm]</small></li><li style="margin:0">Facebook <small>[link to confirm]</small></li><li style="margin:0">LinkedIn <small>[link to confirm]</small></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="/#products">Products</a></li><li><a href="/solar-installation/">Solar Installation</a></li><li><a href="/projects/">Projects</a></li><li><a href="/manufacturing/">Manufacturing</a></li><li><a href="/blog/">Blog</a></li><li><a href="/about/">About</a></li></ul></div>
+<div><h4>Systems &amp; tools</h4><ul><li><a href="/solar-systems/on-grid/">On-Grid Solar Systems</a></li><li><a href="/solar-systems/off-grid/">Off-Grid Solar Systems</a></li><li><a href="/solar-systems/hybrid/">Hybrid Solar Systems</a></li><li><a href="/calculator/">Savings Calculator</a></li><li><a href="/solar-report/">Solar Price Report</a></li><li><a href="/guides/pm-surya-ghar-checklist/">Subsidy Checklist</a></li></ul></div>
+<div><h4>Serving</h4><ul>{locations.map(l => <li><a href={`/solar-installation/${l.slug}/`}>Solar in {l.city}</a></li>)}<li><a href="/dealers/">Dealer network</a></li><li><a href="/trade/">For the trade</a></li></ul></div>
+<div><h4>Visit</h4><address style="font-style:normal">3rd Floor, Plot No. 196, Road No. 20, Vivekananda Nagar, Kukatpally, Hyderabad, Telangana 500072<br><a href="tel:+919581177119">+91 95811 77119</a><br><a href="mailto:Praveen@3ssol.in">Praveen@3ssol.in</a><br>Mon–Sat, 9:30 AM–6:30 PM</address><p style="margin-top:14px"><a href="/#contact">Request a quote →</a></p></div></div>
+<div class="w" style="margin-top:50px;font-size:13px">© 3S Solutions. All rights reserved.</div></footer><a class="wa" href="https://wa.me/919581177119" aria-label="Chat on WhatsApp">WhatsApp us</a>

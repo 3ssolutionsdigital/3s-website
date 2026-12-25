@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Art from '../components/Art.astro';
+import { projects } from '../data/projects.js';
+import { reviews, reviewSummary } from '../data/reviews.js';
+
+const shownProjects = projects.slice(0, 3);
+const shownReviews = reviews.slice(0, 3);
+const hasPlaceholderReviews = shownReviews.some((r) => r.placeholder);
+
+const title = '3S Solutions | Solar Installation, Mounting Structures & Distribution, Hyderabad';
+const description = 'Solar system installation across Telangana and Andhra Pradesh, precision-engineered mounting structures and Growatt inverter distribution from 3S Solutions, Hyderabad.';
+---
+<Layout title={title} description={description}>
+<section class="hero" style="padding-bottom:70px"><div class="grid"></div><div class="w" style="position:relative">
+<!-- PLACEHOLDER: replace .grid with genuine rooftop / structure photograph supplied by 3S -->
+<h1><span><i>Engineering</i></span><span><i>the Future of</i></span><span><i><em>Solar</em> Energy.</i></span></h1>
+<p>Advanced solar solutions, precision-engineered mounting systems and dependable product distribution.</p>
+<div class="cta"><a class="btn p" href="#solutions">Explore Our Solutions →</a><a class="btn" href="#contact">Request a Consultation</a></div>
+<div class="cards"><div class="gl"><b>Growatt</b>Inverter distribution, PAN India <small>[confirm authorisation wording]</small></div><div class="gl"><b>Steel + Aluminium</b>Mounting structures manufactured by 3S</div></div></div></section>
+
+<div class="strip"><div class="w"><span class="k">Brands we work with</span><span class="n">Growatt</span><span class="n">Vikram Solar</span><span class="n">Havells</span><span class="n">Polycab</span><span class="n">ReNew</span><span class="n">JSW</span></div></div>
+
+<section id="products" style="padding-top:0"><div class="w"><p class="k">Product discovery</p><h2 style="margin-top:20px;max-width:14ch">Everything a roof needs.</h2>
+<div class="prod rv"><a href="#panels" data-c="0"><small>Vikram Solar · ReNew · others</small><h3>Solar Panels</h3><small>View details →</small></a><a href="#panels" data-c="1"><small>Growatt · individual, commercial, industrial, utility</small><h3>Inverters</h3><small>View details →</small></a><a href="#panels" data-c="2"><small>Mini kit · Total kit, 28 items</small><h3>Solar Kits</h3><small>View details →</small></a><a href="#panels" data-c="3"><small>Rails, clamps, rail nuts, EPDM washers</small><h3>Aluminium Mounting</h3><small>View details →</small></a><a href="#panels" data-c="4"><small>Custom-fabricated, JSW steel</small><h3>Steel Structures</h3><small>View details →</small></a><a href="#panels" data-c="5"><small>MC4, cables, fasteners, conduits</small><h3>Solar Accessories</h3><small>View details →</small></a></div>
+<p class="note" style="margin-top:14px">Availability varies. Please enquire for current stock and specifications.</p></div></section>
+
+<section id="panels" class="dark"><div class="w"><p class="k">Product discovery</p><h2 style="margin-top:20px">Choose your product.</h2>
+<div class="cat" id="ct" role="tablist" aria-label="Product categories"></div>
+<div class="pn"><div class="rail" role="tablist" aria-label="Products" id="rl"></div><div class="pd" id="pd"></div><div class="pv" id="pv"></div></div>
+<p class="note" style="margin-top:20px;color:#ddf3e4">Fields marked “To be confirmed” will be completed from official datasheets. Product drawings are placeholders. Availability is on enquiry.</p></div></section>
+<section id="manufacturing" class="dark"><div class="w two"><div class="rv"><p class="k">Manufacturing &amp; engineering</p><h2 style="margin-top:20px">Structures we build ourselves.</h2><p style="margin-top:24px">3S manufactures and supplies solar mounting structures in steel and aluminium for rooftop installations, from custom-fabricated steel frames to mini rails, aluminium rails, mid, end and L clamps.</p><a class="btn p" href="#contact" style="margin-top:30px">Request structure quote</a></div>
+<div class="ph rv" style="min-height:420px">Placeholder: genuine fabrication / structure photograph from 3S</div></div></section>
+
+<section id="brands"><div class="w"><p class="k">Brands &amp; partnerships</p><h2 style="margin-top:20px;max-width:16ch">Distribution you can trace.</h2>
+<div class="brands dark rv"><div><b>Growatt</b><span>Inverters · PAN India distributor</span></div><div><b>Vikram Solar</b><span>Modules · Andhra Pradesh &amp; Telangana</span></div><div><b>Havells</b><span>Solar cables · Andhra Pradesh &amp; Telangana</span></div><div><b>Polycab · ReNew · JSW</b><span>Supply and materials</span></div></div>
+<p class="note" style="margin-top:14px">[Management to confirm each authorisation and territory against current documents before publishing. Manufacturer logos to be added from official brand assets.]</p></div></section>
+
+<section id="solutions" style="background:var(--sand)"><div class="w"><p class="k">Solar solutions</p><h2 style="margin-top:20px">Built for your scale.</h2>
+<div class="sol rv"><div><h3>Residential</h3><p style="margin-top:12px">Rooftop systems for homeowners, sized to your bill and roof.</p></div><div><h3>Commercial</h3><p style="margin-top:12px">Offices, institutions and retail properties cutting running costs.</p></div><div><h3>Industrial</h3><p style="margin-top:12px">Larger rooftop projects for factories and warehouses.</p></div></div>
+<p class="note" style="margin-top:28px">Savings depend on site, tariff and usage and are never guaranteed.</p><a class="btn" href="/solar-installation/" style="margin-top:24px">Solar installation service →</a></div></section>
+
+<section id="solar-systems"><div class="w"><p class="k">Solar systems</p><h2 style="margin-top:20px;max-width:20ch">Grid-tied, off-grid or hybrid.</h2>
+<p style="margin-top:24px;max-width:62ch">Three ways to go solar, depending on how much independence you want from the grid. We design, supply and install all three with Growatt inverters and Vikram Solar panels, and support you through net metering and subsidy paperwork.</p>
+<div class="sys rv">
+<div class="pc" id="on-grid"><p class="k">On-Grid</p><h3><a href="/solar-systems/on-grid/">On-Grid Solar Systems</a></h3><p>Connected to the grid, so you can draw power when your panels are idle and export surplus generation for bill credits.</p><ul><li>Net metering credits on your utility bill</li><li>No batteries, so lower upfront cost and simpler install</li><li>Typically pays back in about three to five years</li></ul><a class="btn" href="/solar-systems/on-grid/" style="align-self:start;margin-top:auto">Explore on-grid →</a></div>
+<div class="pc" id="off-grid"><p class="k">Off-Grid</p><h3><a href="/solar-systems/off-grid/">Off-Grid Solar Systems</a></h3><p>A stand-alone system that runs independently of any grid supply, for sites without a connection or where independence comes first.</p><ul><li>Cheaper than extending the grid to remote sites</li><li>Full independence from tariffs and outages</li><li>You choose where your electricity comes from</li></ul><a class="btn" href="/solar-systems/off-grid/" style="align-self:start;margin-top:auto">Explore off-grid →</a></div>
+<div class="pc" id="hybrid"><p class="k">Hybrid</p><h3><a href="/solar-systems/hybrid/">Hybrid Solar Systems</a></h3><p>Grid-tied with battery storage, so surplus solar is kept for peak hours and the night instead of being exported for little in return.</p><ul><li>Battery backup keeps you running through outages</li><li>Store and use nearly all the energy you generate</li><li>Smart inverters shift consumption to cheaper rates</li></ul><a class="btn" href="/solar-systems/hybrid/" style="align-self:start;margin-top:auto">Explore hybrid →</a></div>
+</div>
+<p class="note" style="margin-top:24px">System sizing, subsidy eligibility and savings depend on your site, tariff and usage. Availability is on enquiry.</p></div></section>
+
+<section id="solar-installation" class="pg-hero" style="padding:110px 0 80px"><div class="w"><p class="k">Solar installation</p><h2 style="color:#faf7ef;font-size:clamp(36px,5.5vw,80px);letter-spacing:-.03em;margin:18px 0 24px;line-height:.95;max-width:18ch">Solar System Installation Service</h2>
+<p>Hassle-free solar installation across Telangana and Andhra Pradesh, delivering solar solutions that help homes and businesses use clean, renewable energy.</p>
+<div class="call"><a href="tel:+919000121084"><small>Solar installation in Telangana</small><b>+91 9000121084</b></a><a href="tel:+917075441638"><small>Solar installation in Andhra Pradesh</small><b>+91 7075441638</b></a></div></div></section>
+<section><div class="w two"><div class="rv"><p class="k">Our services</p><h2 style="margin-top:20px">Installation tailored to your needs.</h2></div>
+<div class="rv"><p>3S Solutions is a solar system supplier and installer serving Telangana and Andhra Pradesh. We offer comprehensive installation services tailored to your needs. Whether you want to reduce your electricity bills or contribute to a sustainable future, our team guides you through every step of the installation.</p></div></div>
+<div class="w"><div class="fe">
+<div><b>Quality assurance</b>Top-notch quality in every installation, using premium components and skilled professionals.</div>
+<div><b>Extended warranty</b>Up to 27 to 30 years of warranty on your installed solar system, protecting your investment for the long term.</div>
+<div><b>Subsidy assistance</b>Help securing Central government subsidies, including up to Rs 78,000 under the PM Surya Ghar: Muft Bijli Yojana scheme. We handle the paperwork.</div>
+<div><b>Free evaluation</b>Call for a free evaluation of your property’s solar potential, with recommendations based on your energy needs.</div>
+<div><b>Savings on bills</b>Install a solar system on your residential rooftop and save up to 100% on your current electricity bills.</div>
+<div><b>Clean energy</b>Switching to solar reduces your carbon footprint and supports a cleaner environment.</div></div>
+<p class="note" style="margin-top:20px">Warranty terms and savings depend on the products, site, tariff and usage. Subsidy amounts are subject to current government scheme rules.</p></div></section>
+<section style="background:var(--sand)"><div class="w"><p class="k">Why choose 3S Solutions</p><h2 style="margin:20px 0 0;max-width:16ch">Committed to excellence.</h2>
+<div class="sol"><div><h3>Expertise</h3><p style="margin-top:12px">Years of experience in the solar industry brought to every project.</p></div><div><h3>Customer-centric</h3><p style="margin-top:12px">Your needs and preferences first, from consultation to installation.</p></div><div><h3>Environmental impact</h3><p style="margin-top:12px">Opting for solar helps you reduce your carbon footprint.</p></div></div></div></section>
+<section class="dark"><div class="w two"><div class="rv"><p class="k">Free evaluation</p><h2 style="margin-top:20px">Join the solar revolution with 3S Solutions.</h2></div>
+<div class="rv"><p>Call us to schedule your free solar system installation evaluation and start saving on your energy bills.</p><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px"><a class="btn p" href="tel:+919000121084">Call +91 9000121084</a><a class="btn" style="color:#faf7ef;border-color:#faf7ef" href="#contact">Request a quote</a></div></div></div></section>
+
+<section><div class="w"><p class="k">Selected projects</p><h2 style="margin:20px 0 40px">Installations.</h2>
+<div class="bgrid" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+{shownProjects.map(p => (
+<a class="bcard rv" href={`/projects/${p.slug}/`}><div class="bimg"><Art variant={p.art} label="" /></div><div class="bbody"><p class="bmeta">{p.kwp} kW · {p.type} · {p.city}</p><h3>{p.title}</h3><p style="color:var(--mut);font-size:15px">{p.summary}</p><span class="bmore">Read the case study →</span></div></a>
+))}
+</div>
+<p style="margin-top:32px"><a class="btn" href="/projects/">All projects →</a></p></div></section>
+
+<section style="background:var(--sand)"><div class="w two" style="align-items:center"><div class="rv"><p class="k">Estimate first</p><h2 style="margin-top:20px">See the numbers before the sales call.</h2></div>
+<div class="rv"><p>Our calculator turns your last electricity bill into a system size, an installed cost, the PM Surya Ghar subsidy and a payback figure — with every assumption stated.</p><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:26px"><a class="btn p" href="/calculator/">Open the calculator</a><a class="btn" href="/guides/pm-surya-ghar-checklist/">Subsidy checklist</a></div></div></div></section>
+
+<section><div class="w"><p class="k">Customer reviews</p><h2 style="margin-top:20px;max-width:16ch">In their words.</h2>
+<div class="revs">
+{shownReviews.map(r => (<div class="revq rv"><span class="stars" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span><blockquote>{r.text}</blockquote><p class="who">{r.who} · {r.where} · {r.source}</p></div>))}
+</div>
+<p class="note" style="margin-top:20px">{reviewSummary.count ? `${reviewSummary.average} average from ${reviewSummary.count} verified Google reviews.` : hasPlaceholderReviews ? 'Sample reviews shown while the Google Business Profile is being verified — replace in src/data/reviews.js.' : ''}{reviewSummary.profileUrl ? ' ' : ''}{reviewSummary.profileUrl && <a href={reviewSummary.profileUrl} target="_blank" rel="noopener">Read all reviews on Google</a>}</p></div></section>
+
+<section class="dark"><div class="w two"><div class="rv"><p class="k">B2B &amp; wholesale</p><h2 style="margin-top:20px">Dealers, EPCs and installers: supply that keeps projects moving.</h2></div><div class="rv"><p>Bulk and wholesale enquiries for modules, inverters, cables, protection and mounting structures, plus custom structure fabrication for your projects.</p><a class="btn p" href="#contact" style="margin-top:28px">Start a trade enquiry</a></div></div></section>
+
+<section id="contact"><div class="w two"><div><p class="k">Let’s talk</p><h2 style="margin-top:20px">Discuss your solar requirement.</h2><p style="margin:24px 0">Tell us what you need. Sending opens WhatsApp with your message ready for us.</p><a class="btn" href="tel:+919581177119">Call +91 95811 77119</a></div>
+<form id="f" novalidate><label>I am a<select name="t" required><option value="">Select</option><option>Homeowner</option><option>Business / Industry</option><option>EPC / Installer</option><option>Dealer / Wholesale buyer</option></select></label>
+<label>Name<input name="n" required autocomplete="name"></label><label>Phone<input name="p" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}"></label><label>Requirement<textarea name="m" rows="3" required></textarea></label>
+<button class="btn p" type="submit">Send via WhatsApp</button><p class="note" id="e" role="alert"></p></form></div></section>
+<script>
+  import '../scripts/products.js';
+</script>
+</Layout>

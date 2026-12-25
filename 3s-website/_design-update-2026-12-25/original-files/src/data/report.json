@@ -1,0 +1,39 @@
+{
+  "title": "Rooftop solar price & payback index, Telangana and Andhra Pradesh",
+  "edition": "2026",
+  "status": "draft",
+  "updated": "2026-11-19",
+  "intro": "Indicative installed-cost bands, generation figures and payback ranges for rooftop solar in Telangana and Andhra Pradesh, compiled by 3S Solutions from our own quotations and project records. Use them to sanity-check a quote, not as a fixed price list.",
+  "headline": [
+    { "k": "Residential, on-grid", "v": "Rs 48,000–60,000 per kW" },
+    { "k": "Commercial, on-grid", "v": "Rs 42,000–52,000 per kW" },
+    { "k": "Battery (hybrid) addition", "v": "Rs 18,000–28,000 per kWh" }
+  ],
+  "generation": [
+    { "region": "Hyderabad and Telangana", "yield": "4.2–4.6 kWh per kW per day", "note": "Annual average, south-facing, 10–15° tilt, unshaded" },
+    { "region": "Vijayawada and coastal Andhra Pradesh", "yield": "4.1–4.5 kWh per kW per day", "note": "Coastal humidity and monsoon cloud cover reduce the summer peak" }
+  ],
+  "subsidy": [
+    { "system": "Up to 1 kW", "amount": "Rs 30,000" },
+    { "system": "1–2 kW", "amount": "Rs 60,000" },
+    { "system": "2 kW and above (residential)", "amount": "Rs 78,000 (capped)" }
+  ],
+  "payback": [
+    { "segment": "Residential, Rs 8/kWh tariff", "range": "3–5 years", "basis": "On-grid, PM Surya Ghar subsidy applied, 85%+ self-consumption" },
+    { "segment": "Commercial, Rs 8.5/kWh tariff", "range": "3–5 years", "basis": "On-grid, depreciation benefit not included" },
+    { "segment": "Industrial, Rs 8/kWh tariff", "range": "2–4 years", "basis": "On-grid, high daytime self-consumption" },
+    { "segment": "Hybrid with battery", "range": "5–8 years", "basis": "Battery replacement cost included in the model" }
+  ],
+  "method": [
+    "Cost bands come from quotations issued by 3S Solutions for systems between 3 kW and 100 kW, excluding site-specific civil work and DISCOM charges.",
+    "Generation figures are modelled from published irradiance data for the two states and adjusted for typical soiling and inverter losses.",
+    "Payback is computed as net cost after subsidy divided by annual bill savings, assuming generation is mostly self-consumed rather than exported.",
+    "Battery costs are excluded from the on-grid bands and shown separately because they dominate the difference between hybrid and grid-tied pricing."
+  ],
+  "caveats": [
+    "Prices move with module and inverter supply, freight and GST. Treat every band as indicative and get a written quotation for your site.",
+    "Actual generation depends on shading, tilt, orientation, soiling and inverter sizing, not on the state average.",
+    "Subsidy eligibility and amounts are set by the Ministry of New and Renewable Energy and can change; the current scheme rules apply at the time of application.",
+    "DISCOM charges, net-metering limits and approval timelines vary by state and by connection."
+  ]
+}

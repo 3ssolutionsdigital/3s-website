@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Art from '../../components/Art.astro';
+import { projects } from '../../data/projects.js';
+
+const title = 'Solar Projects & Case Studies | 3S Solutions, Hyderabad';
+const description =
+  'Real rooftop solar projects by 3S Solutions: system size, roof conditions, structure and the numbers after commissioning, across Telangana and Andhra Pradesh.';
+
+const segments = ['All', ...new Set(projects.map((p) => p.segment))];
+const draftCount = projects.filter((p) => p.placeholder).length;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: new URL('/projects/', Astro.site).href,
+};
+---
+
+<Layout title={title} description={description} schema={[schema]}>
+  <section class="pg-hero" style="padding:150px 0 80px">
+    <div class="w">
+      <p class="k"><a href="/" style="color:inherit">Home</a> / Projects</p>
+      <h1>Installations,<br>on the record.</h1>
+      <p>Roof conditions, structure choices and what the system actually produced. Write-ups from jobs across Telangana and Andhra Pradesh.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+        <a class="btn p" href="/#contact">Discuss your project</a>
+        <a class="btn" href="/solar-installation/">Installation service →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="k">Selected projects</p>
+      <h2 style="margin-top:20px;max-width:18ch">Every roof is a different problem.</h2>
+
+      <div class="filters" id="pf" role="group" aria-label="Filter projects by segment">
+        {segments.map((s) => (
+          <button class="chip" type="button" data-seg={s} aria-pressed={s === 'All' ? 'true' : 'false'}>{s}</button>
+        ))}
+      </div>
+
+      <div class="bgrid" id="pl">
+        {projects.map((p) => (
+          <a class="bcard" href={`/projects/${p.slug}/`} data-seg={p.segment}>
+            <div class="bimg"><Art variant={p.art} label="" /></div>
+            <div class="bbody">
+              <p class="bmeta">{p.segment} · {p.kwp} kW · {p.type}</p>
+              <h3>{p.title}</h3>
+              <p style="color:var(--mut);font-size:15px">{p.summary}</p>
+              <span class="bmore">Read the case study →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {draftCount > 0 && (
+        <p class="draft" style="max-width:none">
+          <b>Draft content:</b> {draftCount} of {projects.length} case studies below are sample records used to lay out the page.
+          Replace sizes, dates, quotes and results with real project data in <code>src/data/projects.js</code> and set
+          <code>placeholder: false</code> before publishing.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w two" style="align-items:center">
+      <div>
+        <p class="k">Watch</p>
+        <h2 style="margin-top:20px;max-width:16ch">See one go up.</h2>
+        <p style="margin-top:22px;max-width:46ch">
+          A 60-second walkthrough of an installation, from the first anchor to the first reading on the meter. Short vertical clips work
+          best for this block and for your Instagram and YouTube channels.
+        </p>
+        <p class="note" style="margin-top:18px">Video slot — add the real clip when it is edited.</p>
+      </div>
+      <div class="vid"><span class="play" aria-hidden="true"></span><p>Video placeholder · 16:9 · rooftop installation walkthrough</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="k">Photos from site</p>
+      <h2 style="margin-top:20px;max-width:20ch">Before, during, after.</h2>
+      <div class="gal">
+        <div class="ph">Placeholder: roof before installation</div>
+        <div class="ph">Placeholder: structure and rails being fixed</div>
+        <div class="ph">Placeholder: commissioned array, meter reading</div>
+      </div>
+      <p class="note" style="margin-top:18px">
+        Swap these for real photographs from the projects above. Genuine site photos do more for conversion than any amount of copy.
+      </p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div><p class="k">Your project</p><h2 style="margin-top:20px">Put your roof in the queue.</h2></div>
+      <div>
+        <p>Send your last bill, a photograph of the roof and the connection details. We will tell you what fits, what it costs and what the DISCOM will ask for.</p>
+        <a class="btn p" href="/#contact" style="margin-top:28px">Request a quote</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const group = document.getElementById('pf');
+  const list = document.getElementById('pl');
+  if (group && list) {
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-seg]');
+      if (!btn) return;
+      const seg = btn.dataset.seg;
+      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      [...list.children].forEach((card) => {
+        card.style.display = seg === 'All' || card.dataset.seg === seg ? '' : 'none';
+      });
+      if (typeof window.gtag == 'function') window.gtag('event', 'project_filter', { segment: seg });
+    });
+  }
+</script>

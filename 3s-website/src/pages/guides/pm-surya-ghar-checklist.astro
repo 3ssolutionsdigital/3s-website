@@ -1,0 +1,191 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'PM Surya Ghar Subsidy Checklist | Documents & Steps | 3S Solutions';
+const description =
+  'A printable checklist for the PM Surya Ghar: Muft Bijli Yojana rooftop solar subsidy — documents to collect, the application steps, net metering and what usually delays a claim.';
+
+const steps = [
+  {
+    t: 'Check your eligibility first',
+    d: 'The scheme covers residential rooftop systems with a valid electricity connection in the applicant’s name. Common areas of housing societies and group housing have a separate route.',
+  },
+  {
+    t: 'Register on the national portal',
+    d: 'Apply at pmsuryaghar.gov.in with your consumer number, mobile number and the DISCOM you are connected to. Keep the application number safe — every later step quotes it.',
+  },
+  {
+    t: 'Get the system designed and quoted',
+    d: 'Choose a registered vendor and agree the kWp, module and inverter makes, structure type and the full scope in writing. The quoted size must match what the portal application declares.',
+  },
+  {
+    t: 'Complete the installation',
+    d: 'Installation, earthing, protection and the structure are done to the agreed drawing. Take photographs of the structure, inverter, meter and earthing before the team leaves.',
+  },
+  {
+    t: 'Net metering and inspection',
+    d: 'Apply for net metering with the DISCOM, install the bi-directional meter and clear the inspection. The commissioning certificate and meter details are needed for the subsidy claim.',
+  },
+  {
+    t: 'Submit the claim and bank details',
+    d: 'Upload the commissioning certificate, the net-metering details and your bank account proof on the portal. The subsidy is transferred to the applicant’s account after verification.',
+  },
+];
+
+const documents = [
+  'Latest electricity bill with consumer number',
+  'Aadhaar of the applicant (name must match the connection)',
+  'Proof of ownership of the premises, or a no-objection certificate from the owner',
+  'Bank account details in the applicant’s name (cancelled cheque or passbook page)',
+  'Passport-size photograph of the applicant',
+  'Signed vendor quotation and the installation agreement',
+  'Commissioning certificate and net-metering approval from the DISCOM',
+  'Photographs of the installed system, inverter and meter',
+];
+
+const delays = [
+  { t: 'Name mismatch', d: 'The connection, Aadhaar, bank account and application must all be in the same name. A mismatch is the most common reason a claim is returned.' },
+  { t: 'Wrong declared size', d: 'Installing a different kWp from the one applied for forces a revision and restarts part of the process.' },
+  { t: 'Missing net-metering approval', d: 'The claim needs the commissioning certificate and meter details. An installation without net metering cannot be claimed.' },
+  { t: 'Unregistered vendor', d: 'The installer must be registered on the portal for the project to qualify. Check before paying an advance.' },
+  { t: 'Incomplete photographs', d: 'Blurred or missing photos of the structure, inverter, earthing and meter are routinely sent back for correction.' },
+  { t: 'Subsidy expectations', d: 'The central subsidy is capped at ₹78,000 for eligible residential systems. State top-ups and their conditions change; confirm what applies to you.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to claim the PM Surya Ghar rooftop solar subsidy',
+    description,
+    totalTime: 'P90D',
+    step: steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.t,
+      text: s.d,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'PM Surya Ghar checklist', item: new URL('/guides/pm-surya-ghar-checklist/', Astro.site).href },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description} schema={schema}>
+  <section class="pg-hero" style="padding:150px 0 70px">
+    <div class="w">
+      <p class="k"><a href="/" style="color:inherit">Home</a> / Guides / Subsidy checklist</p>
+      <h1>The PM Surya Ghar<br>checklist.</h1>
+      <p>Everything the file needs before you start — documents, steps and the six reasons claims get sent back. Print it and work down the list.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+        <a class="btn p" href="#steps">Start the checklist</a>
+        <a class="btn" href="https://wa.me/919581177119?text=Please%20send%20me%20the%20PM%20Surya%20Ghar%20checklist%20as%20a%20PDF" target="_blank" rel="noopener" data-track="lead_magnet_pdf">Get it on WhatsApp</a>
+      </div>
+      <p class="note" style="color:#c9e9f2;margin-top:20px">Scheme rules and subsidy amounts are set by the Government of India and change from time to time. Confirm the current rules on pmsuryaghar.gov.in.</p>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="w">
+      <p class="k">The six steps</p>
+      <h2 style="margin-top:20px;max-width:18ch">In the order they happen.</h2>
+      <ol class="ms">
+        {steps.map((s, i) => (
+          <li>
+            <b>{String(i + 1).padStart(2, '0')}</b>
+            <div><h3 style="font-size:26px;letter-spacing:-.01em">{s.t}</h3><p style="margin-top:6px">{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <div class="w two">
+      <div>
+        <p class="k">Documents</p>
+        <h2 style="margin-top:20px">Keep these ready.</h2>
+        <p style="margin-top:22px;max-width:44ch">Collect the file before the application, not after the installation. Each item below is asked for at some stage of the claim.</p>
+        <label style="margin-top:28px;display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px">
+          <input type="checkbox" id="tick" style="width:auto;margin-top:4px">
+          <span>Tick off as you collect them — the page remembers it until you close the tab.</span>
+        </label>
+      </div>
+      <div>
+        <ul class="check" id="doc-list">
+          {documents.map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="note" style="margin-top:18px">Requirements vary slightly by DISCOM. We confirm the exact list for your connection before submitting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="k">Why claims come back</p>
+      <h2 style="margin-top:20px;max-width:18ch">The six usual delays.</h2>
+      <div class="fe">
+        {delays.map((d) => (
+          <div><b>{d.t}</b><p>{d.d}</p></div>
+        ))}
+      </div>
+      <p class="note" style="margin-top:22px">
+        We prepare and submit the DISCOM and net-metering file for our customers, and hand over the documents needed for the portal claim.
+        The application itself must be in the applicant’s name, which is why we walk you through it rather than doing it silently.
+      </p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div>
+        <p class="k">Want it checked?</p>
+        <h2 style="margin-top:20px">Send us the file.</h2>
+        <p style="margin-top:22px;max-width:46ch">Send your last bill and the name on the connection. We will tell you what size you qualify for, what the subsidy works out to and what needs fixing before you apply.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+          <a class="btn p" href="/#contact">Request a review</a>
+          <a class="btn" style="color:#fff;border-color:#fff" href="/calculator/">Estimate the subsidy</a>
+        </div>
+      </div>
+      <div>
+        <p class="k">Quick links</p>
+        <ul class="ms" style="margin-top:20px">
+          <li><b style="font-size:20px">National portal</b><span><a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">pmsuryaghar.gov.in</a></span></li>
+          <li><b style="font-size:20px">Scheme rules</b><span>Ministry of New and Renewable Energy guidelines, as amended.</span></li>
+          <li><b style="font-size:20px">Our subsidy support</b><span><a href="/solar-installation/" style="color:#fff;text-decoration:underline">Installation service</a> · paperwork handled with the project.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const list = document.getElementById('doc-list');
+  if (list) {
+    [...list.children].forEach((li, i) => {
+      const key = `checklist-${i}`;
+      if (sessionStorage.getItem(key) === '1') li.classList.add('done');
+      li.addEventListener('click', () => {
+        li.classList.toggle('done');
+        sessionStorage.setItem(key, li.classList.contains('done') ? '1' : '0');
+      });
+      li.setAttribute('tabindex', '0');
+      li.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); }
+      });
+    });
+    const tick = document.getElementById('tick');
+    tick.addEventListener('change', () => {
+      [...list.children].forEach((li, i) => {
+        li.classList.toggle('done', tick.checked);
+        sessionStorage.setItem(`checklist-${i}`, tick.checked ? '1' : '0');
+      });
+    });
+  }
+</script>

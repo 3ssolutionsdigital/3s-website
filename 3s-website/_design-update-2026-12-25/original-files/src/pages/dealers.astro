@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { dealers } from '../data/dealers.js';
+
+const title = 'Dealer & Installer Network | Solar Distribution Partners | 3S Solutions';
+const description =
+  'Find a 3S Solutions dealer or installer in Telangana and Andhra Pradesh, or apply to join the network as a dealer, EPC partner or installer of solar modules, inverters and mounting structures.';
+
+const states = ['All states', ...new Set(dealers.map((d) => d.state))];
+const placeholderCount = dealers.filter((d) => d.placeholder).length;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: new URL('/dealers/', Astro.site).href,
+};
+---
+
+<Layout title={title} description={description} schema={[schema]}>
+  <section class="pg-hero" style="padding:150px 0 80px">
+    <div class="w">
+      <p class="k"><a href="/" style="color:inherit">Home</a> / Dealers</p>
+      <h1>A network that<br>delivers.</h1>
+      <p>Dealers, installers and EPC partners across Telangana and Andhra Pradesh, supplied with modules, inverters, cables and structures from one warehouse.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+        <a class="btn p" href="#join">Become a dealer</a>
+        <a class="btn" href="/trade/">Trade credentials →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="k">Find a partner</p>
+      <h2 style="margin-top:20px;max-width:18ch">Search the network.</h2>
+
+      <div class="filters">
+        <label style="flex:1 1 260px">City or name
+          <input id="q" type="search" placeholder="e.g. Warangal" autocomplete="off">
+        </label>
+        <label style="flex:0 1 220px">State
+          <select id="st">
+            {states.map((s) => <option>{s}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div class="dlist" id="dl">
+        {dealers.map((d) => (
+          <div class="dcard" data-city={d.city} data-state={d.state} data-name={d.name}>
+            <small>{d.type}</small>
+            <b>{d.name}</b>
+            <p style="margin-top:10px;font-size:14px">{d.address}</p>
+            <p style="margin-top:14px;font-size:13px;color:var(--mut)">{d.products.join(' · ')}</p>
+            <a class="bmore" style="margin-top:16px;display:inline-block" href={`https://wa.me/919581177119?text=${encodeURIComponent(`Enquiry for dealer: ${d.name} (${d.city})`)}`}>Enquire via 3S →</a>
+          </div>
+        ))}
+      </div>
+      <p class="empty" id="de" hidden>No partners match that search. Ask us directly — we may be able to serve you from Hyderabad.</p>
+
+      {placeholderCount > 0 && (
+        <p class="draft" style="max-width:none">
+          <b>Sample listings:</b> the {placeholderCount} partners shown are placeholders to test the layout. Replace them with signed dealers in
+          <code>src/data/dealers.js</code>, get their consent, then set <code>placeholder: false</code>.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section id="join" style="background:var(--sand)">
+    <div class="w two">
+      <div>
+        <p class="k">Join the network</p>
+        <h2 style="margin-top:20px">Sell, install, or both.</h2>
+        <p style="margin-top:22px;max-width:46ch">We work with dealers who want reliable stock, installers who need structures that fit first time, and EPCs who need a single supplier for the whole bill of materials.</p>
+        <ul class="ms" style="margin-top:32px">
+          <li><b style="font-size:20px">Dealer</b><span>Stock modules, inverters and accessories with margin protection by territory.</span></li>
+          <li><b style="font-size:20px">Installer</b><span>Structures, rails and clamps cut to your panel size, with drawings for approval.</span></li>
+          <li><b style="font-size:20px">EPC partner</b><span>Project-wise supply, dispatch scheduling and documentation for your client.</span></li>
+        </ul>
+        <p class="note" style="margin-top:20px">Territory, pricing and margins are agreed in writing before any listing goes live.</p>
+      </div>
+
+      <form id="df" novalidate>
+        <label>I want to join as
+          <select name="role" required>
+            <option value="">Select</option>
+            <option>Dealer</option>
+            <option>Installer</option>
+            <option>EPC partner</option>
+          </select>
+        </label>
+        <label>Firm / your name<input name="name" required autocomplete="organization"></label>
+        <label>City<input name="city" required autocomplete="address-level2"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}"></label>
+        <label>What do you currently work on?<textarea name="message" rows="3" required placeholder="e.g. 3–5 kW residential installs, 2 crews, need rails and clamps"></textarea></label>
+        <button class="btn p" type="submit">Apply via WhatsApp</button>
+        <p class="note" id="df-e" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="w two">
+      <div><p class="k">Direct</p><h2 style="margin-top:20px">Not near a partner?</h2></div>
+      <div>
+        <p>We supply PAN India for selected product lines. Send your requirement and we will quote with freight to your site.</p>
+        <a class="btn p" href="/trade/" style="margin-top:28px">Trade enquiry</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const q = document.getElementById('q');
+  const st = document.getElementById('st');
+  const dl = document.getElementById('dl');
+  const de = document.getElementById('de');
+
+  function filter() {
+    const term = (q.value || '').trim().toLowerCase();
+    let shown = 0;
+    [...dl.children].forEach((card) => {
+      const hay = `${card.dataset.name} ${card.dataset.city} ${card.dataset.state}`.toLowerCase();
+      const stateOk = st.value === 'All states' || card.dataset.state === st.value;
+      const match = stateOk && (!term || hay.includes(term));
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    de.hidden = shown > 0;
+    if (term.length > 2 && typeof window.gtag == 'function') {
+      window.gtag('event', 'dealer_search', { search_term: term });
+    }
+  }
+
+  q.addEventListener('input', filter);
+  st.addEventListener('change', filter);
+
+  const df = document.getElementById('df');
+  df.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (n) => df.elements[n].value.trim();
+    const err = document.getElementById('df-e');
+    if (!v('role') || !v('name') || !v('city') || !v('message') || !/^[0-9+ ]{10,15}$/.test(v('phone'))) {
+      err.textContent = 'Please complete every field with a valid phone number.';
+      return;
+    }
+    err.textContent = '';
+    if (typeof window.gtag == 'function') window.gtag('event', 'dealer_application', { role: v('role'), city: v('city') });
+    const text = `Dealer application (${v('role')})\nFirm: ${v('name')}\nCity: ${v('city')}\nPhone: ${v('phone')}\n${v('message')}`;
+    window.open('https://wa.me/919581177119?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+</script>
