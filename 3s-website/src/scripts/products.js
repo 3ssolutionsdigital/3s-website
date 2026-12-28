@@ -1,9 +1,11 @@
 /* Product showcase data and behaviour (homepage). Edit the C array to add real models and specs. */
+import { panelBrands } from '../data/panel-models.js';
+import { inverterImage } from '../data/inverter-images.js';
 const I=(h,k,v,l)=>({h,k,v:v||[],l}),J=(h,k,v)=>I(h,k,[h,...(v||[])]);
 const GI=(h,series,kw,type,phase,seg)=>{const o=I(h,'Growatt',[series,'Growatt',type,kw,phase]);o.s=seg;return o};
 const C=[
-{n:'Solar Panels',f:['Panel name','Model','Panel type','Size','Generation (rated power)','Availability'],t:4,ic:0,it:[I('Vikram Solar','Company'),I('ReNew','Company'),I('Other manufacturers','Company')]},
-{n:'Inverters',f:['Series','Model','Type','Capacity','Phase','Availability'],t:3,ic:1,
+{n:'Solar Panels',ic:0,pm:1,f:[],it:panelBrands.map(b=>({h:b.name,sh:b.short,k:'Company',v:[],m:b.models}))},
+{n:'Inverters',f:['Series','Brand','Type','Capacity','Phase','Availability'],t:3,ic:1,
 sg:[{n:'Individual',r:'1 kW – 10 kW'},{n:'Commercial',r:'5 kW – 50 kW'},{n:'Industrial',r:'50 kW – 150 kW'},{n:'Utility',r:'185 kW – 350 kW'}],
 it:[
 GI('MIC 1000TL-X2 (Pro)','MIC TL-X2 (Pro)','1 kW','On-grid','Single phase',0),GI('MIC 1500TL-X2 (Pro)','MIC TL-X2 (Pro)','1.5 kW','On-grid','Single phase',0),
@@ -75,25 +77,32 @@ clamp:'<path d="M34 8H20a10 10 0 000 20h14"/><path d="M34 8v6H22a4 4 0 000 8h12v
 bolt:'<path d="M17 10h14l4 9H13z"/><path d="M24 19v22M20 25h8M20 31h8M20 37h8"/>',
 wood:'<rect x="6" y="14" width="36" height="20" rx="2"/><path d="M12 20h24M12 26h18"/>'};
 const KV=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${K[k]||K.box}</svg>`;
-const T=x=>x?x:'<span class="tbc">To be confirmed</span>',ct=document.getElementById('ct'),rl=document.getElementById('rl'),pd=document.getElementById('pd'),pv=document.getElementById('pv'),pn=document.querySelector('.pn');let ci=0,si=0;
+const T=x=>x?x:'<span class="tbc">To be confirmed</span>',ct=document.getElementById('ct'),rl=document.getElementById('rl'),pd=document.getElementById('pd'),pv=document.getElementById('pv'),pn=document.querySelector('.pn');let ci=0,si=0,mi=0;
 ct.innerHTML=C.map((c,i)=>`<button role="tab" aria-selected="false" data-c="${i}">${c.n}</button>`).join('');
 const items=()=>{const c=C[ci];return c.it.map((p,i)=>i).filter(i=>!c.sg||c.it[i].s===si)};
 const firstIdx=()=>{const c=C[ci];return c.sg?(items()[0]??0):0};
 const segName=j=>C[ci].sg[j].n;
 const segHtml=()=>{const c=C[ci];return `<div class="segs"><div class="seghd"><p class="k">Growatt range</p><span>${c.it.length} models</span></div>`+c.sg.map((g,j)=>`<button data-s="${j}" aria-selected="${j===si}"><span class="num">${String(j+1).padStart(2,'0')}</span><b>${g.n}</b><span class="rng">${g.r}</span><em>${c.it.filter(p=>p.s===j).length}</em></button>`).join('')+`<p class="segft">Choose a segment to filter the model list.</p></div>`};
+const shot=(p,big)=>{const f=inverterImage(p.h,p.v[0]);return `<i class="shot${big?' big':''}${f?'':' none'}">${f?`<img src="${f}" alt="${big?'Growatt '+p.h+' inverter':''}" loading="lazy">`:SV(1)}</i>`};
+/* panels: picture on the left, every model of the brand on the right */
+const panels=p=>{const m=p.m[mi],spec=m?[['Panel type',m.type],['Size',m.size],['Rated power',m.power],['Efficiency',m.eff&&'Up to '+m.eff],['Availability','On enquiry']].filter(x=>x[1]):[];
+pd.innerHTML=`<p class="k">${p.m.length?'Panel models':'Company'}</p><h3 style="margin-top:10px">${p.h}</h3>`+(m?`<div class="mods" role="group" aria-label="${p.h} models">${p.m.map((x,j)=>`<button type="button" data-m="${j}" aria-pressed="${j===mi}"><b>${x.name}</b>${x.power?`<small>${x.power}</small>`:''}</button>`).join('')}</div><div class="spec">${spec.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`:`<p class="ask">Ask us which ${p.h==='Other manufacturers'?'other':p.h} models are available now. We will send the datasheet with your quote.</p>`)+`<a class="btn p" href="#contact" id="pe">Enquire about ${m?'this panel':'panels'}</a>`;
+pv.className='pv';pv.innerHTML=m&&m.image?`<img class="pimg" src="/products/panels/${m.image}" alt="${p.h} ${m.name} solar panel" loading="lazy">`:SV(0);
+document.getElementById('pe').onclick=()=>{document.querySelector('#f [name=m]').value='Enquiry: Solar Panels, '+p.h+(m?' '+m.name:'')+'. Quantity / site: '};pd.classList.remove('sw')};
 const railHtml=()=>{const c=C[ci],ix=items();return (c.sg?`<div class="railh"><p class="k">Models</p><span>${ix.length}</span></div>`:'')+ix.map(i=>{const p=c.it[i];return c.sg
-?`<button role="tab" aria-selected="false" data-i="${i}"><span>${p.h}</span><small>${p.v[3]}</small></button>`
-:`<button role="tab" aria-selected="false" data-i="${i}">${SV(C[ci].ic)}${p.h.split(' ')[0]}</button>`}).join('')};
-function sc(c){ci=c;si=0;[...ct.children].forEach((b,j)=>b.setAttribute('aria-selected',j==c));pn.classList.toggle('inv',!!C[c].sg);rl.className=C[c].sg?'rail seg':'rail';rl.innerHTML=railHtml();sh(firstIdx())}
+?`<button role="tab" aria-selected="false" data-i="${i}">${shot(p)}<span>${p.h}</span><small>${p.v[3]}</small></button>`
+:`<button role="tab" aria-selected="false" data-i="${i}">${p.m?.[0]?.image?`<img src="/products/panels/${p.m[0].image}" alt="" loading="lazy">`:SV(C[ci].ic)}${p.sh||p.h.split(' ')[0]}</button>`}).join('')};
+function sc(c){ci=c;si=0;[...ct.children].forEach((b,j)=>b.setAttribute('aria-selected',j==c));pn.classList.toggle('inv',!!C[c].sg);pn.classList.toggle('pan',!!C[c].pm);mi=0;rl.className=C[c].sg?'rail seg':'rail';rl.innerHTML=railHtml();sh(firstIdx())}
 function sh(i,first){const c=C[ci],p=c.it[i];if(!p)return;[...rl.children].forEach(b=>{if(b.dataset.i===undefined)return;b.setAttribute('aria-selected',+b.dataset.i===i)});
-const go=()=>{const rows=p.l?p.l.map((x,i)=>`<li><span class="ka">${x[3]?`<img src="${x[3]}" alt="" loading="lazy">`:KV(x[2])}</span><b>${x[0]}</b><small>${x[1]==1?'1 no':x[1]+' nos'}</small></li>`).join(''):'';
-pd.innerHTML=`<p class="k">${c.sg?segName(p.s):p.k}</p><h3 style="margin-top:10px">${p.h}</h3><div class="spec">${c.f.map((l,j)=>{let v=p.v[j];if(j==5&&!v)v='On enquiry';return `<div><small>${l}</small><b>${T(v)}</b></div>`}).join('')}</div><a class="btn p" href="#contact" id="pe">Enquire about this product</a>`;
+const go=()=>{if(c.pm){panels(p);return}const rows=p.l?p.l.map((x,i)=>`<li><span class="ka">${x[3]?`<img src="${x[3]}" alt="" loading="lazy">`:KV(x[2])}</span><b>${x[0]}</b><small>${x[1]==1?'1 no':x[1]+' nos'}</small></li>`).join(''):'';
+pd.innerHTML=`${c.sg?shot(p,1):''}<p class="k">${c.sg?segName(p.s):p.k}</p><h3 style="margin-top:10px">${p.h}</h3><div class="spec">${c.f.map((l,j)=>{let v=p.v[j];if(j==5&&!v)v='On enquiry';return `<div><small>${l}</small><b>${T(v)}</b></div>`}).join('')}</div><a class="btn p" href="#contact" id="pe">Enquire about this product</a>`;
 pv.className=c.sg?'pv segp':(p.l?'pv kitp':'pv');
 pv.innerHTML=c.sg?segHtml():SV(c.ic)+(p.l?`<div class="kitloop"><div class="kitloop-t"><ul>${rows}</ul><ul aria-hidden="true">${rows}</ul></div></div>`:`<div class="tag"><small>${c.f[c.t].split(' (')[0]}</small>${p.v[c.t]||'\u2014'}</div>`);
 document.getElementById('pe').onclick=()=>{document.querySelector('#f [name=m]').value='Enquiry: '+c.n+', '+p.h+'. Quantity / site: '};pd.classList.remove('sw')};
 if(first)go();else{pd.classList.add('sw');setTimeout(go,300)}}
 ct.onclick=e=>{const b=e.target.closest('button');if(b)sc(+b.dataset.c)};
-rl.onclick=e=>{const b=e.target.closest('button[data-i]');if(b)sh(+b.dataset.i)};
+rl.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){mi=0;sh(+b.dataset.i)}};
+pd.onclick=e=>{const b=e.target.closest('.mods button');if(!b)return;mi=+b.dataset.m;panels(C[ci].it[+rl.querySelector('[aria-selected=true]').dataset.i]);pd.querySelector(`[data-m="${mi}"]`).focus()};
 pv.onclick=e=>{const b=e.target.closest('.segs button');if(!b||+b.dataset.s===si)return;si=+b.dataset.s;rl.innerHTML=railHtml();sh(firstIdx());rl.scrollTop=0};
 document.querySelectorAll('.prod a').forEach(a=>a.addEventListener('click',()=>sc(+a.dataset.c)));
 sc(0);
